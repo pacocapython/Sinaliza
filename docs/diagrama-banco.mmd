@@ -1,0 +1,80 @@
+erDiagram
+  categories ||--o{ signs : "agrupa"
+  signs ||--o{ lesson_signs : "compõe"
+  lessons ||--o{ lesson_signs : "contém"
+  signs ||--o{ favorites : "é favoritado"
+  lessons ||--o{ attempts : "recebe tentativas"
+  users ||--o{ sessions : "tem sessões"
+  users ||--o{ favorites : "guarda (user_id)"
+  users ||--o{ attempts : "registra (user_id)"
+
+  categories {
+    varchar id PK
+    varchar name
+    varchar icon
+    int sort_order
+  }
+  signs {
+    varchar id PK
+    varchar word
+    varchar category_id FK
+    varchar emoji
+    text description
+    text tip
+    varchar video_url
+    varchar image_url
+    tinyint validated
+    text search_text
+  }
+  lessons {
+    varchar id PK
+    varchar title
+    text description
+    int sort_order
+  }
+  lesson_signs {
+    varchar lesson_id PK
+    varchar sign_id PK
+    int position
+  }
+  phrases {
+    varchar id PK
+    varchar text
+    varchar category
+    tinyint urgent
+    int sort_order
+  }
+  favorites {
+    varchar user_id PK
+    varchar sign_id PK
+    timestamp created_at
+  }
+  attempts {
+    bigint id PK
+    varchar user_id
+    varchar lesson_id FK
+    int score
+    int total
+    timestamp created_at
+  }
+  feedback {
+    bigint id PK
+    varchar user_id
+    text message
+    varchar contact
+    timestamp created_at
+  }
+  users {
+    char id PK
+    varchar name
+    varchar email UK
+    varchar password_hash
+    timestamp created_at
+    datetime last_login_at
+  }
+  sessions {
+    char token_hash PK
+    char user_id FK
+    timestamp created_at
+    datetime expires_at
+  }

@@ -1,0 +1,4194 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5fa5">
+  <meta name="description" content="Aplicativo de acessibilidade para pessoas surdas e com deficiência auditiva: dicionário de sinais, soletração, lições de Libras, legendas ao vivo, cartões de comunicação e alerta visual de sons.">
+  <title>Sinaliza</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <style>
+/* Sinaliza, design v3.
+   Neutros + uma única cor de destaque (azul). Cores semânticas só para erro, sucesso e aviso.
+   Menu lateral fixo no desktop; contornos finos; sombras suaves. */
+:root {
+  --fs: 1;
+  --font: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: var(--font);
+
+  --bg: #f6f7f9;
+  --dot: transparent;
+  --surface: #ffffff;
+  --surface-2: #eef1f5;
+  --fg: #111827;
+  --muted: #4b5563;
+  --border: #6b7487;
+  --soft: #d9dee7;
+  --hard: #111827;
+  --accent: #1d4ed8;
+  --accent-strong: #1e3a8a;
+  --accent-fg: #ffffff;
+  --accent-soft: #e6edfd;
+  --c1: #eef1f5;
+  --c2: #eef1f5;
+  --c3: #eef1f5;
+  --c4: #eef1f5;
+  --c5: #eef1f5;
+  --on-color: #111827;
+  --danger: #b3261e;
+  --danger-soft: #fdeceb;
+  --success: #146c3a;
+  --success-soft: #e0f4e8;
+  --warn-soft: #fff3d1;
+  --warn-fg: #5e3d00;
+  --alert-bg: #b3261e;
+  --alert-fg: #ffffff;
+  --focus: #c2410c;
+  --flash: #ffffff;
+  --shadow: 0 1px 2px rgb(16 24 40 / .06), 0 2px 6px rgb(16 24 40 / .06);
+  --shadow-sm: 0 1px 2px rgb(16 24 40 / .08);
+  --radius: 12px;
+  --caption-size: 2rem;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1117;
+    --surface: #161b22;
+    --surface-2: #1f2630;
+    --fg: #e6eaf0;
+    --muted: #a8b1bf;
+    --border: #8590a3;
+    --soft: #2b3441;
+    --hard: #000000;
+    --accent: #7ba7ff;
+    --accent-strong: #b3ccff;
+    --accent-fg: #0b1220;
+    --accent-soft: #1b2a4a;
+    --c1: #1f2630;
+    --c2: #1f2630;
+    --c3: #1f2630;
+    --c4: #1f2630;
+    --c5: #1f2630;
+    --on-color: #e6eaf0;
+    --danger: #ff9d94;
+    --danger-soft: #3a1f1f;
+    --success: #7fdca3;
+    --success-soft: #16301f;
+    --warn-soft: #3a2f10;
+    --warn-fg: #ffd98a;
+    --alert-bg: #ffb4ab;
+    --alert-fg: #3b0602;
+    --focus: #ffcf5c;
+    --shadow: 0 1px 2px rgb(0 0 0 / .4);
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e1117;
+  --surface: #161b22;
+  --surface-2: #1f2630;
+  --fg: #e6eaf0;
+  --muted: #a8b1bf;
+  --border: #8590a3;
+  --soft: #2b3441;
+  --hard: #000000;
+  --accent: #7ba7ff;
+  --accent-strong: #b3ccff;
+  --accent-fg: #0b1220;
+  --accent-soft: #1b2a4a;
+  --c1: #1f2630;
+  --c2: #1f2630;
+  --c3: #1f2630;
+  --c4: #1f2630;
+  --c5: #1f2630;
+  --on-color: #e6eaf0;
+  --danger: #ff9d94;
+  --danger-soft: #3a1f1f;
+  --success: #7fdca3;
+  --success-soft: #16301f;
+  --warn-soft: #3a2f10;
+  --warn-fg: #ffd98a;
+  --alert-bg: #ffb4ab;
+  --alert-fg: #3b0602;
+  --focus: #ffcf5c;
+  --shadow: 0 1px 2px rgb(0 0 0 / .4);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / .4);
+  color-scheme: dark;
+}
+
+/* Alto contraste: claro */
+:root[data-contrast="high"] {
+  --bg: #ffffff;
+  --dot: transparent;
+  --surface: #ffffff;
+  --surface-2: #ffffff;
+  --fg: #000000;
+  --muted: #000000;
+  --border: #000000;
+  --soft: #000000;
+  --hard: #000000;
+  --accent: #0000b3;
+  --accent-strong: #000080;
+  --accent-fg: #ffffff;
+  --accent-soft: #ffffff;
+  --c1: #ffffff;
+  --c2: #ffffff;
+  --c3: #ffffff;
+  --c4: #ffffff;
+  --c5: #ffffff;
+  --on-color: #000000;
+  --danger: #8f0000;
+  --danger-soft: #ffffff;
+  --success: #004d1a;
+  --success-soft: #ffffff;
+  --warn-soft: #ffffff;
+  --warn-fg: #000000;
+  --alert-bg: #8f0000;
+  --alert-fg: #ffffff;
+  --focus: #000000;
+  --shadow: none;
+  --shadow-sm: none;
+}
+
+/* Alto contraste: escuro */
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --bg: #000000;
+    --dot: transparent;
+    --surface: #000000;
+    --surface-2: #000000;
+    --fg: #ffffff;
+    --muted: #ffffff;
+    --border: #ffffff;
+    --soft: #ffffff;
+    --hard: #ffffff;
+    --accent: #ffe600;
+    --accent-strong: #fff27a;
+    --accent-fg: #000000;
+    --accent-soft: #000000;
+    --c1: #000000;
+    --c2: #000000;
+    --c3: #000000;
+    --c4: #000000;
+    --c5: #000000;
+    --on-color: #ffffff;
+    --danger: #ff8a80;
+    --danger-soft: #000000;
+    --success: #7dffa8;
+    --success-soft: #000000;
+    --warn-soft: #000000;
+    --warn-fg: #ffffff;
+    --alert-bg: #ffe600;
+    --alert-fg: #000000;
+    --focus: #00e5ff;
+    --shadow: none;
+    --shadow-sm: none;
+  }
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --bg: #000000;
+  --dot: transparent;
+  --surface: #000000;
+  --surface-2: #000000;
+  --fg: #ffffff;
+  --muted: #ffffff;
+  --border: #ffffff;
+  --soft: #ffffff;
+  --hard: #ffffff;
+  --accent: #ffe600;
+  --accent-strong: #fff27a;
+  --accent-fg: #000000;
+  --accent-soft: #000000;
+  --c1: #000000;
+  --c2: #000000;
+  --c3: #000000;
+  --c4: #000000;
+  --c5: #000000;
+  --on-color: #ffffff;
+  --danger: #ff8a80;
+  --danger-soft: #000000;
+  --success: #7dffa8;
+  --success-soft: #000000;
+  --warn-soft: #000000;
+  --warn-fg: #ffffff;
+  --alert-bg: #ffe600;
+  --alert-fg: #000000;
+  --focus: #00e5ff;
+  --shadow: none;
+  --shadow-sm: none;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  font-size: calc(100% * var(--fs));
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 1rem/1.6 var(--font);
+  min-height: 100vh;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--surface);
+  z-index: 50;
+}
+
+.wrap {
+  width: 100%;
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+h1, h2, h3 { line-height: 1.25; text-wrap: balance; margin: 0 0 .75rem; }
+h1 { font-size: 2rem; margin-top: 1.5rem; }
+h2 { font-size: 1.4rem; margin-top: 2rem; }
+h3 { font-size: 1.15rem; margin-top: 1.5rem; }
+h1:focus { outline: none; }
+p { margin: 0 0 1rem; max-width: 65ch; }
+.lead { font-size: 1.15rem; color: var(--muted); }
+.muted, .hint { color: var(--muted); }
+.hint { font-size: .9rem; margin: .35rem 0 0; }
+a { color: var(--accent); text-underline-offset: .2em; }
+a:hover { color: var(--accent-strong); }
+
+:focus-visible {
+  outline: 4px solid var(--focus);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+.sr-only {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  margin: -1px; padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem; top: -4rem;
+  z-index: 200;
+  background: var(--accent);
+  color: var(--accent-fg);
+  padding: .75rem 1rem;
+  border-radius: 10px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.skip-link:focus { top: max(1rem, env(safe-area-inset-top, 0px)); }
+
+/* ---------- Cabeçalho ---------- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 2px solid var(--border);
+  padding-block: .75rem;
+  position: relative;
+  z-index: 40;
+}
+@media (min-width: 60rem) {
+  .site-header { position: sticky; top: env(safe-area-inset-top, 0px); }
+}
+.header-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  color: var(--fg);
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 1.25rem;
+}
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem; height: 2.5rem;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 1rem;
+  letter-spacing: .04em;
+}
+.header-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+
+.main-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+  list-style: none;
+  margin: .75rem 0 0;
+  padding: 0;
+}
+.main-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: .4rem .95rem;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  color: var(--fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.main-nav a:hover { background: var(--surface-2); border-color: var(--border); }
+.main-nav a[aria-current="page"] {
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-color: var(--accent);
+}
+
+main { padding-block: .5rem 3rem; outline: none; }
+.site-footer { border-top: 2px solid var(--border); padding-block: 1.5rem 2rem; color: var(--muted); }
+.site-footer p { margin: 0; }
+
+/* ---------- Componentes ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 2.75rem;
+  padding: .55rem 1.1rem;
+  border-radius: 10px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.btn:hover:not(:disabled) { border-color: var(--accent); }
+.btn:disabled { opacity: .55; cursor: not-allowed; }
+.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn-primary:hover:not(:disabled) { background: var(--accent-strong); border-color: var(--accent-strong); }
+.btn-danger { border-color: var(--danger); color: var(--danger); }
+.btn-row { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1rem 0; }
+.controls { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 1rem 1.5rem; margin-bottom: 1rem; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .75rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  font-size: .875rem;
+  font-weight: 650;
+  background: var(--surface);
+}
+.chip.is-ok { border-color: var(--success); color: var(--success); }
+.chip.is-warn { border-color: var(--warn-fg); color: var(--warn-fg); background: var(--warn-soft); }
+.chip-alert { border-color: var(--alert-bg); background: var(--alert-bg); color: var(--alert-fg); }
+
+.field { display: grid; gap: .35rem; margin: 0 0 1rem; border: 0; padding: 0; min-width: 0; }
+.field.inline { margin: 0; }
+.field label, .field legend { font-weight: 650; padding: 0; }
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], textarea, select {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .6rem .8rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+}
+select { width: auto; max-width: 100%; }
+textarea { resize: vertical; }
+input[type="range"] { width: 100%; min-width: 10rem; accent-color: var(--accent); min-height: 2.75rem; }
+input[type="checkbox"], input[type="radio"] { width: 1.4rem; height: 1.4rem; accent-color: var(--accent); flex: none; }
+.choice { display: flex; align-items: center; gap: .65rem; min-height: 2.75rem; font-weight: 500; cursor: pointer; }
+.switches { display: grid; gap: .1rem; margin: 0 0 .5rem; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+.chip-btn {
+  min-height: 2.75rem;
+  padding: .4rem 1rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.chip-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+.notice {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--accent-soft);
+}
+.notice h2 { margin: 0 0 .4rem; font-size: 1.1rem; }
+.notice p:last-child { margin-bottom: 0; }
+.notice-warn { background: var(--warn-soft); color: var(--warn-fg); border-color: var(--warn-fg); }
+.empty { padding: 1.5rem; border: 2px dashed var(--border); border-radius: var(--radius); color: var(--muted); }
+.form-status { margin: .75rem 0 0; font-weight: 600; min-height: 1.5rem; }
+.form-status.is-error { color: var(--danger); }
+.form-status.is-ok { color: var(--success); }
+
+/* ---------- Início ---------- */
+.feature-grid, .grid { list-style: none; margin: 1.25rem 0; padding: 0; display: grid; gap: 1rem; }
+.feature-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.feature {
+  display: grid;
+  gap: .35rem;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  text-decoration: none;
+  box-shadow: var(--shadow);
+}
+.feature strong { font-size: 1.1rem; color: var(--accent); }
+.feature span { color: var(--muted); }
+.feature:hover { border-color: var(--accent); }
+
+.emergency { margin-top: 2rem; }
+.emergency-list { display: flex; flex-wrap: wrap; gap: .75rem; list-style: none; padding: 0; margin: 0 0 1rem; }
+.emergency-list a {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .6rem;
+  min-height: 2.75rem;
+  padding: .6rem 1.1rem;
+  border: 2px solid var(--danger);
+  border-radius: 12px;
+  color: var(--danger);
+  font-weight: 650;
+  text-decoration: none;
+}
+.emergency-list strong { font-size: 1.5rem; }
+
+/* ---------- Dicionário ---------- */
+.sign-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr)); }
+.sign-card { position: relative; }
+.sign-open {
+  display: grid;
+  gap: .25rem;
+  justify-items: start;
+  width: 100%;
+  min-height: 8.5rem;
+  padding: 1rem 3.4rem 1rem 1rem;
+  text-align: left;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+}
+.sign-open:hover { border-color: var(--accent); }
+.sign-emoji { font-size: 2rem; line-height: 1; }
+.sign-word { font-size: 1.15rem; font-weight: 700; overflow-wrap: anywhere; }
+.sign-cat { font-size: .875rem; color: var(--muted); }
+.fav-btn {
+  position: absolute;
+  top: .5rem; right: .5rem;
+  width: 2.75rem; height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 1.35rem;
+  cursor: pointer;
+}
+.fav-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+
+/* ---------- Diálogos ---------- */
+.dialog {
+  width: calc(100% - 2rem);
+  max-width: 40rem;
+  max-height: calc(100% - 2rem);
+  padding: 0;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  overflow: auto;
+}
+.dialog::backdrop { background: rgb(0 0 0 / .6); }
+.dialog-inner { padding: 1.25rem; }
+.dialog-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.dialog-head h2 { margin: 0; font-size: 1.5rem; overflow-wrap: anywhere; }
+
+.sign-media {
+  display: grid;
+  place-items: center;
+  gap: .5rem;
+  min-height: 12rem;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  border: 2px dashed var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-align: center;
+}
+.sign-media .big { font-size: 4.5rem; line-height: 1; }
+.sign-media video, .sign-media img { width: 100%; max-height: 22rem; border-radius: 10px; }
+.badge {
+  display: inline-block;
+  padding: .2rem .7rem;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  font-size: .85rem;
+  font-weight: 650;
+}
+.badge.ok { border-color: var(--success); color: var(--success); }
+.badge.warn { border-color: var(--warn-fg); color: var(--warn-fg); background: var(--warn-soft); }
+
+.dialog-full { width: 100%; max-width: none; height: 100%; max-height: none; border-radius: 0; border: 0; }
+.show-inner { min-height: 100%; display: grid; align-content: center; justify-items: center; gap: 1rem; text-align: center; }
+.show-label { color: var(--muted); font-weight: 650; margin: 0; max-width: none; }
+.show-text { font-size: clamp(2rem, 8vw, 5rem); line-height: 1.2; font-weight: 800; margin: 0; max-width: 22ch; overflow-wrap: anywhere; }
+
+/* ---------- Soletração ---------- */
+.spell-panel { margin: 1rem 0 2rem; }
+.spell-stage {
+  display: grid;
+  place-items: center;
+  min-height: 12rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: 8rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+}
+.spell-stage img { max-height: 11rem; max-width: 100%; }
+.spell-stage { align-content: center; gap: .25rem; padding: 1rem; }
+.hand-emoji { font-size: 4.5rem; line-height: 1.1; }
+.hand-text { font-size: 1rem; font-weight: 500; color: var(--muted); text-align: center; }
+.tiles-all .tile { width: auto; min-width: 3.25rem; padding-inline: .6rem; }
+.spell-count { margin: .75rem 0 0; font-weight: 650; }
+.tiles { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; padding: 0; margin: 1rem 0 0; }
+.tiles-all { margin-bottom: 2rem; }
+.tile {
+  display: grid;
+  place-items: center;
+  width: 3.25rem; height: 3.25rem;
+  border: 2px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.4rem;
+  font-weight: 750;
+  cursor: pointer;
+}
+.tile[aria-current="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.tile-gap { width: 1.5rem; }
+
+/* ---------- Lições e quiz ---------- */
+.lesson-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.lesson-card {
+  display: grid;
+  gap: .5rem;
+  align-content: start;
+  height: 100%;
+  padding: 1.1rem 1.2rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+.lesson-card h2 { margin: 0; font-size: 1.35rem; }
+.lesson-card p { margin: 0; color: var(--muted); }
+
+.quiz-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: .5rem; }
+.quiz-box fieldset { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.quiz-box legend { font-size: 1.15rem; font-weight: 700; padding: 0; margin-bottom: .75rem; }
+.quiz-box legend:focus { outline: none; }
+.prompt {
+  padding: 1rem 1.2rem;
+  border-left: 6px solid var(--accent);
+  background: var(--surface-2);
+  border-radius: 0 10px 10px 0;
+  font-size: 1.2rem;
+}
+.options { display: grid; gap: .6rem; }
+.option {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  min-height: 3.25rem;
+  padding: .7rem 1rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  cursor: pointer;
+  font-weight: 600;
+}
+.option:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.option.correct { border-color: var(--success); background: var(--success-soft); }
+.option.wrong { border-color: var(--danger); background: var(--danger-soft); }
+.option .mark { margin-left: auto; font-weight: 750; }
+.feedback { font-weight: 700; margin: 0 0 1rem; }
+.result-score { font-size: 3rem; font-weight: 800; color: var(--accent); margin: 0; }
+
+/* ---------- Comunicar ---------- */
+.custom-form { margin-bottom: 1.5rem; max-width: 40rem; }
+.phrase-grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); }
+.phrase-btn {
+  display: grid;
+  gap: .4rem;
+  align-content: start;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 1rem;
+  text-align: left;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: var(--shadow);
+}
+.phrase-btn:hover { border-color: var(--accent); }
+.phrase-btn.urgent { border-color: var(--danger); }
+.phrase-tag { font-size: .8rem; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; color: var(--danger); }
+
+/* ---------- Legendas ---------- */
+.captions-box {
+  min-height: 14rem;
+  max-height: 60vh;
+  overflow: auto;
+  padding: 1rem 1.25rem;
+  border: 2px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  font-size: var(--caption-size);
+  line-height: 1.35;
+}
+.caption-line { margin: 0 0 .8rem; max-width: none; overflow-wrap: anywhere; }
+.caption-line time { display: block; font-size: .8rem; color: var(--muted); }
+.captions-interim { min-height: 2rem; margin: .5rem 0 0; font-size: var(--caption-size); color: var(--muted); max-width: none; overflow-wrap: anywhere; }
+
+/* ---------- Alerta de som ---------- */
+.meter-block { margin: 1rem 0; max-width: 40rem; }
+.meter-label { display: block; font-weight: 650; margin-bottom: .35rem; }
+.meter {
+  position: relative;
+  height: 1.5rem;
+  overflow: hidden;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+}
+.meter-fill { height: 100%; width: 0; background: var(--accent); transition: width .08s linear; }
+.meter-mark { position: absolute; top: 0; bottom: 0; width: 4px; background: var(--danger); left: 60%; }
+.history { padding-left: 1.4rem; display: grid; gap: .4rem; }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  top: max(1rem, env(safe-area-inset-top, 0px));
+  transform: translateX(-50%);
+  z-index: 10000;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  padding: 1rem 1.5rem;
+  border-radius: 14px;
+  background: var(--alert-bg);
+  color: var(--alert-fg);
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: 0 8px 30px rgb(0 0 0 / .35);
+}
+
+.flash { position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: var(--flash); opacity: 0; }
+.flash.on { animation: flash-pulse 1.2s ease-in-out 2; }
+@keyframes flash-pulse { 0%, 100% { opacity: 0; } 50% { opacity: .75; } }
+:root[data-flash="off"] .flash { display: none; }
+
+/* ---------- Progresso ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: 1rem; margin: 1rem 0; }
+.stat { padding: 1rem 1.2rem; border: 2px solid var(--border); border-radius: var(--radius); background: var(--surface); }
+.stat dt { color: var(--muted); font-weight: 650; }
+.stat dd { margin: .2rem 0 0; font-size: 2rem; font-weight: 800; color: var(--accent); }
+.table-scroll { overflow-x: auto; }
+.table { width: 100%; border-collapse: collapse; }
+.table th, .table td { text-align: left; padding: .7rem .9rem; border-bottom: 2px solid var(--border); }
+.table th { font-weight: 700; }
+.feedback-form { max-width: 40rem; }
+
+/* ---------- Lia (assistente com boneca 2D) ---------- */
+.lia-launcher {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 900;
+  display: grid;
+  justify-items: center;
+  gap: 0;
+  padding: 4px 6px 6px;
+  border: 3px solid var(--accent);
+  border-radius: 22px;
+  background: var(--surface);
+  color: var(--fg);
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgb(0 0 0 / .25);
+}
+.lia-launcher:hover { background: var(--accent-soft); }
+.lia-launcher[aria-expanded="true"] { display: none; }
+.lia-launcher-text { margin-top: -6px; font-size: .95rem; }
+
+.lia-panel {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 901;
+  display: grid;
+  gap: .6rem;
+  width: min(26rem, calc(100% - 32px));
+  max-height: calc(100% - 32px - env(safe-area-inset-top, 0px));
+  overflow: auto;
+  padding: 1rem;
+  border: 3px solid var(--accent);
+  border-radius: 18px;
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: 0 12px 40px rgb(0 0 0 / .35);
+}
+.lia-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.lia-head h2 { margin: 0; font-size: 1.15rem; }
+.lia-stage { display: grid; place-items: center; height: 11.5rem; border-radius: 14px; background: var(--accent-soft); }
+.lia-svg { height: 100%; width: auto; max-width: 100%; }
+.lia-body { transform-origin: 100px 200px; animation: lia-breathe 4s ease-in-out infinite; }
+@keyframes lia-breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.012, 1.018); } }
+:root[data-motion="reduce"] .lia-body { animation: none; }
+.lia-caption { min-height: 1.5rem; margin: 0; font-weight: 700; text-align: center; max-width: none; }
+.lia-note { margin: 0; font-size: .85rem; color: var(--muted); max-width: none; }
+.lia-log {
+  display: grid;
+  gap: .5rem;
+  align-content: start;
+  min-height: 7rem;
+  max-height: 14rem;
+  overflow: auto;
+  padding: .6rem;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--bg);
+}
+.lia-msg { display: grid; gap: .15rem; padding: .5rem .75rem; border-radius: 12px; max-width: 92%; }
+.lia-msg p { margin: 0; max-width: none; overflow-wrap: anywhere; }
+.lia-msg.user { justify-self: end; background: var(--accent); color: var(--accent-fg); }
+.lia-msg.lia { justify-self: start; background: var(--surface); border: 2px solid var(--border); }
+.lia-who { font-size: .75rem; font-weight: 750; letter-spacing: .05em; text-transform: uppercase; opacity: .85; }
+.lia-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .4rem; }
+.lia-chips { display: flex; flex-wrap: wrap; gap: .4rem; }
+.lia-form { display: flex; gap: .5rem; }
+.lia-form input { flex: 1; min-width: 0; }
+@media (max-width: 30rem) {
+  .lia-panel { left: max(16px, env(safe-area-inset-left, 0px)); width: auto; }
+  .lia-stage { height: 9rem; }
+}
+
+/* ---------- Design v3 ---------- */
+:root { --side: min(16rem, 30vw); }
+body { font-family: var(--font); background-color: var(--bg); background-image: none; }
+body::before { background: var(--bg); }
+h1, h2, h3, .brand { font-family: var(--font); letter-spacing: -.015em; font-weight: 700; }
+h1 { font-size: clamp(1.9rem, 2.6vw + 1rem, 2.75rem); line-height: 1.12; margin: 1.5rem 0 .75rem; }
+h2 { font-size: 1.4rem; margin-top: 2.25rem; }
+.lead { font-size: 1.1rem; color: var(--muted); max-width: 62ch; }
+a.btn { text-decoration: none; }
+
+/* Botões e campos */
+.btn, .chip-btn { border: 2px solid var(--border); border-radius: 10px; font-weight: 700; box-shadow: none; }
+.btn-primary { border-color: var(--accent); }
+.btn-primary:hover:not(:disabled) { border-color: var(--accent-strong); }
+.btn-danger { border-color: var(--danger); }
+.chip-btn[aria-pressed="true"] { border-color: var(--accent); }
+input[type="text"], input[type="search"], input[type="email"], input[type="password"], textarea, select { border-radius: 10px; }
+
+/* Cabeçalho (celular) e menu lateral (desktop) */
+.site-header { position: relative; background: var(--surface); border-bottom: 1px solid var(--soft); padding-block: .9rem; }
+.header-inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "brand actions" "nav nav";
+  align-items: center;
+  gap: .75rem;
+}
+.header-inner .brand { grid-area: brand; }
+.header-inner .main-nav { grid-area: nav; }
+.header-inner .header-actions { grid-area: actions; }
+.brand { font-size: 1.2rem; }
+.brand-mark { width: 2.5rem; height: 2.5rem; border: 0; border-radius: 10px; box-shadow: none; font-family: var(--font); font-weight: 700; }
+.main-nav ul { margin: 0; }
+.main-nav a { border: 2px solid transparent; border-radius: 10px; font-weight: 700; }
+.main-nav a:hover { background: var(--surface-2); border-color: transparent; }
+.main-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: transparent;
+  box-shadow: inset 4px 0 0 var(--accent);
+}
+:root[data-contrast="high"] .main-nav a[aria-current="page"] { border-color: var(--border); }
+.site-footer { border-top: 1px solid var(--soft); background: var(--surface); }
+
+@media (min-width: 64rem) {
+  body { padding-left: var(--side); }
+  body::before { display: none; }
+  .site-header {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 40;
+    width: var(--side);
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--soft);
+    padding: max(1.25rem, env(safe-area-inset-top, 0px)) 1rem 1.25rem max(1rem, env(safe-area-inset-left, 0px));
+  }
+  .header-inner { display: flex; flex-direction: column; align-items: stretch; min-height: 100%; padding: 0; max-width: none; gap: 1.5rem; }
+  .main-nav ul { flex-direction: column; flex-wrap: nowrap; gap: .2rem; }
+  .main-nav a { width: 100%; }
+  .header-actions { margin-top: auto; flex-direction: column; align-items: stretch; }
+  .header-actions .chip { justify-content: center; text-align: center; }
+  .header-actions .btn { width: 100%; }
+}
+
+/* Início */
+.hero { padding-block: .25rem 0; }
+.hero .btn-row { margin-top: 1.25rem; }
+.bento { list-style: none; margin: 2rem 0; padding: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr)); }
+.bento-item { min-width: 0; }
+.bento .feature {
+  align-content: start;
+  min-height: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--soft);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--fg);
+  box-shadow: var(--shadow);
+}
+.bento .feature strong { font-family: var(--font); font-size: 1.2rem; color: var(--accent); }
+.bento .feature span { color: var(--muted); }
+.bento .feature::after { content: none; }
+.bento .feature:hover { border-color: var(--accent); }
+:root[data-contrast="high"] .bento .feature { border: 2px solid var(--border); }
+
+/* Cartões */
+.sign-open, .lesson-card, .phrase-btn, .stat, .spell-stage {
+  background: var(--surface);
+  color: var(--fg);
+  border: 1px solid var(--soft);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.sign-open:hover, .phrase-btn:hover { border-color: var(--accent); background: var(--surface); }
+.sign-word { font-family: var(--font); font-weight: 700; }
+.sign-cat { color: var(--muted); font-weight: 400; }
+.fav-btn { border: 2px solid var(--border); }
+.fav-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.lesson-card { grid-template-rows: auto 1fr auto auto; }
+.lesson-card p { color: var(--muted); }
+.chip.is-warn { background: var(--surface-2); border-color: var(--border); color: var(--fg); }
+.badge { border-width: 1px; background: var(--surface-2); color: var(--fg); font-weight: 700; }
+.badge.ok { border-color: var(--success); }
+.badge.warn { border-color: var(--warn-fg); }
+.phrase-btn.urgent { border: 2px solid var(--danger); }
+.phrase-tag { text-transform: none; letter-spacing: 0; font-size: .9rem; }
+.spell-stage { background: var(--surface-2); font-family: var(--font); color: var(--accent); }
+.hand-text { color: var(--muted); }
+.tile { border: 2px solid var(--border); font-family: var(--font); box-shadow: none; }
+.stat dt { color: var(--muted); }
+.stat dd { font-family: var(--font); color: var(--accent); }
+.table th, .table td { border-bottom: 1px solid var(--soft); }
+:root[data-contrast="high"] .sign-open, :root[data-contrast="high"] .lesson-card,
+:root[data-contrast="high"] .phrase-btn, :root[data-contrast="high"] .stat,
+:root[data-contrast="high"] .spell-stage { border: 2px solid var(--border); }
+
+.notice, .empty, .captions-box, .lia-log { border-width: 1px; }
+.notice { border-radius: var(--radius); box-shadow: none; }
+.dialog { border: 1px solid var(--soft); border-radius: 16px; box-shadow: 0 12px 40px rgb(16 24 40 / .3); }
+.emergency-list a { border-width: 2px; box-shadow: none; }
+.quiz-box legend { font-family: var(--font); }
+
+/* Lia */
+.lia-launcher { background: var(--surface); color: var(--fg); border: 2px solid var(--accent); box-shadow: var(--shadow); }
+.lia-launcher:hover { background: var(--accent-soft); }
+.lia-panel { border: 1px solid var(--soft); border-radius: 16px; box-shadow: 0 12px 40px rgb(16 24 40 / .3); }
+.lia-head h2 { font-family: var(--font); }
+.lia-stage { background: var(--accent-soft); border: 0; border-radius: 12px; }
+.lia-who { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+.lia-msg.lia { border-width: 1px; }
+
+/* ---------- Preferências do usuário ---------- */
+:root[data-spacing="wide"] body { line-height: 1.95; letter-spacing: .04em; word-spacing: .14em; }
+:root[data-spacing="wide"] p { margin-bottom: 1.6rem; }
+
+:root[data-contrast="high"] a { text-decoration-thickness: 2px; }
+:root[data-contrast="high"] .btn,
+:root[data-contrast="high"] .sign-open,
+:root[data-contrast="high"] .chip-btn,
+:root[data-contrast="high"] input,
+:root[data-contrast="high"] textarea,
+:root[data-contrast="high"] select { border-width: 3px; }
+
+:root[data-motion="reduce"] *, :root[data-motion="reduce"] *::before, :root[data-motion="reduce"] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+:root[data-motion="reduce"] .flash { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  .flash { display: none; }
+}
+
+@media (max-width: 30rem) {
+  h1 { font-size: 1.65rem; }
+  .spell-stage { font-size: 6rem; min-height: 9rem; }
+}
+
+
+/* ---- Conta (opcional) ---- */
+.auth-tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.auth-tabs .btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.auth-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+.acct-prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: 1rem 1.25rem; margin: 0 0 1.25rem; border: 1px solid var(--soft); border-radius: 12px; }
+.acct-prompt p { margin: 0; max-width: 60ch; }
+#auth-guest > .hint, #auth-user > .hint { margin: 0 0 1rem; }
+
+</style>
+  <script>
+// Configuração do frontend (carregada antes do app).
+window.APP_CONFIG = {
+  // URL base da API. Deixe vazio quando o servidor Node serve o frontend (mesma origem).
+  // Se o frontend estiver em outro domínio, use a URL do Render, ex.: 'https://sinaliza.onrender.com'
+  API_URL: '',
+
+  // Pasta com imagens do alfabeto manual (A.png ... Z.png), ex.: '/assets/alfabeto'.
+  // Deixe null para mostrar apenas a letra.
+  ALPHABET_IMAGE_BASE: null,
+
+  // Registra o service worker (instalação como app e uso offline).
+  PWA: false
+};
+
+</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <!-- Regiões ao vivo para leitores de tela -->
+  <div id="live-polite" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Alerta visual de som -->
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="alert-toast" class="toast" role="alert" hidden></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Sinaliza, ir para o início">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">Sinaliza</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#dicionario">Dicionário</a></li>
+          <li><a href="#alfabeto">Alfabeto</a></li>
+          <li><a href="#aprender">Aprender</a></li>
+          <li><a href="#comunicar">Comunicar</a></li>
+          <li><a href="#legendas">Legendas ao vivo</a></li>
+          <li><a href="#alerta">Alerta de som</a></li>
+          <li><a href="#progresso">Meu progresso</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <span id="alert-chip" class="chip chip-alert" hidden>Alerta de som ativo</span>
+        <span id="net-status" class="chip" role="status">Carregando…</span>
+        <button id="acct-open" class="btn" type="button" aria-haspopup="dialog">Entrar ou criar conta</button>
+        <button id="a11y-open" class="btn" type="button" aria-haspopup="dialog">Acessibilidade</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <!-- INÍCIO -->
+    <section data-view="inicio" aria-labelledby="h-inicio">
+      <div class="hero">
+        <h1 id="h-inicio" tabindex="-1">Libras ao seu alcance</h1>
+        <p class="lead">Converse, aprenda sinais e perceba os sons do ambiente, com texto grande, contraste forte e navegação por teclado.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#dicionario">Explorar sinais</a>
+          <a class="btn" href="#comunicar">Abrir cartões de comunicação</a>
+        </div>
+      </div>
+
+      <h2 class="sr-only">Recursos do aplicativo</h2>
+      <ul class="bento">
+        <li class="bento-item b3" data-c="1"><a class="feature" href="#dicionario" data-glyph="Aa"><strong>Dicionário de sinais</strong><span>Busque palavras, leia a descrição de cada sinal e salve favoritos.</span></a></li>
+        <li class="bento-item b3" data-c="5"><a class="feature" href="#alfabeto" data-glyph="A–Z"><strong>Alfabeto e soletração</strong><span>Digite uma palavra e veja a soletração letra por letra.</span></a></li>
+        <li class="bento-item b2" data-c="3"><a class="feature" href="#aprender" data-glyph="5/5"><strong>Lições e quiz</strong><span>Pratique grupos de sinais e acompanhe sua pontuação.</span></a></li>
+        <li class="bento-item b2" data-c="4"><a class="feature" href="#comunicar" data-glyph="“ ”"><strong>Cartões de comunicação</strong><span>Mostre frases em tela cheia para quem não sabe Libras.</span></a></li>
+        <li class="bento-item b2" data-c="1"><a class="feature" href="#legendas" data-glyph="CC"><strong>Legendas ao vivo</strong><span>Transforme a fala de quem está perto em texto grande.</span></a></li>
+        <li class="bento-item b6" data-c="2"><a class="feature" href="#alerta" data-glyph="((•))"><strong>Alerta de som</strong><span>Receba aviso visual e vibração quando houver um som alto.</span></a></li>
+      </ul>
+
+      <section class="emergency" aria-labelledby="h-emerg">
+        <h2 id="h-emerg">Emergência no Brasil</h2>
+        <ul class="emergency-list">
+          <li><a href="tel:192"><strong>192</strong> SAMU</a></li>
+          <li><a href="tel:193"><strong>193</strong> Bombeiros</a></li>
+          <li><a href="tel:190"><strong>190</strong> Polícia</a></li>
+        </ul>
+        <p class="muted">Peça a alguém por perto para ligar. Em <a href="#comunicar">Comunicar</a> há cartões prontos para pedir ajuda.</p>
+      </section>
+    </section>
+
+    <!-- DICIONÁRIO -->
+    <section data-view="dicionario" aria-labelledby="h-dic" hidden>
+      <h1 id="h-dic" tabindex="-1">Dicionário de sinais</h1>
+      <div class="field">
+        <label for="dict-search">Buscar sinal</label>
+        <input id="dict-search" type="search" autocomplete="off" placeholder="Ex.: obrigado, água, médico">
+      </div>
+      <div id="dict-chips" class="chips" role="group" aria-label="Filtrar por categoria"></div>
+      <p id="dict-status" class="muted" role="status"></p>
+      <ul id="dict-grid" class="grid sign-grid"></ul>
+      <p id="dict-empty" class="empty" hidden>Nenhum sinal encontrado. Tente outra palavra ou escolha outra categoria.</p>
+    </section>
+
+    <!-- ALFABETO -->
+    <section data-view="alfabeto" aria-labelledby="h-alfa" hidden>
+      <h1 id="h-alfa" tabindex="-1">Alfabeto e soletração</h1>
+      <p class="lead">A soletração manual (datilologia) é usada para nomes de pessoas e lugares e para palavras sem sinal próprio.</p>
+
+      <aside class="notice notice-warn">
+        <p><strong>Sobre os emojis de mão.</strong> Eles só lembram a forma da mão em algumas letras e não substituem o sinal oficial. Confira cada letra em vídeo ou com um instrutor de Libras.</p>
+      </aside>
+
+      <form id="spell-form" class="spell-form">
+        <div class="field">
+          <label for="spell-input">Digite uma palavra ou nome</label>
+          <input id="spell-input" type="text" maxlength="40" autocomplete="off" placeholder="Ex.: Maria">
+          <p class="hint" id="spell-hint">Acentos e símbolos são ignorados. Use até 40 caracteres.</p>
+        </div>
+      </form>
+
+      <div class="spell-panel">
+        <div id="spell-stage" class="spell-stage" aria-hidden="true">?</div>
+        <p id="spell-count" class="spell-count" role="status">Digite uma palavra para começar.</p>
+        <div class="btn-row">
+          <button id="spell-prev" class="btn" type="button" disabled>Letra anterior</button>
+          <button id="spell-next" class="btn" type="button" disabled>Próxima letra</button>
+          <button id="spell-play" class="btn btn-primary" type="button" disabled aria-pressed="false">Reproduzir soletração</button>
+        </div>
+        <div class="field inline">
+          <label for="spell-speed">Velocidade</label>
+          <select id="spell-speed">
+            <option value="2000">Lenta</option>
+            <option value="1200" selected>Normal</option>
+            <option value="700">Rápida</option>
+          </select>
+        </div>
+        <ol id="spell-tiles" class="tiles" aria-label="Letras da palavra"></ol>
+      </div>
+
+      <h2>Todas as letras</h2>
+      <ul id="alpha-grid" class="tiles tiles-all"></ul>
+    </section>
+
+    <!-- APRENDER -->
+    <section data-view="aprender" aria-labelledby="h-apr" hidden>
+      <h1 id="h-apr" tabindex="-1">Aprender Libras</h1>
+      <div id="lessons-panel">
+        <p class="lead">Escolha uma lição. Em cada pergunta você lê a descrição de um sinal e escolhe a palavra correspondente.</p>
+        <ul id="lesson-list" class="grid lesson-grid"></ul>
+      </div>
+      <div id="quiz" hidden></div>
+    </section>
+
+    <!-- COMUNICAR -->
+    <section data-view="comunicar" aria-labelledby="h-com" hidden>
+      <h1 id="h-com" tabindex="-1">Cartões de comunicação</h1>
+      <p class="lead">Toque em um cartão para mostrar a frase em tela cheia para quem está com você. Também é possível ouvir a frase em voz alta.</p>
+
+      <form id="custom-form" class="custom-form">
+        <div class="field">
+          <label for="custom-text">Escreva sua própria mensagem</label>
+          <textarea id="custom-text" rows="2" maxlength="280" placeholder="Digite aqui e mostre para a outra pessoa"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Mostrar em tela cheia</button>
+      </form>
+
+      <div id="phrase-groups"></div>
+    </section>
+
+    <!-- LEGENDAS -->
+    <section data-view="legendas" aria-labelledby="h-leg" hidden>
+      <h1 id="h-leg" tabindex="-1">Legendas ao vivo</h1>
+      <p class="lead">O microfone capta a fala por perto e mostra o texto em letras grandes.</p>
+
+      <p id="cap-unsupported" class="notice notice-warn" hidden>Este navegador não tem reconhecimento de voz. Experimente o Google Chrome ou o Microsoft Edge, com conexão à internet.</p>
+
+      <div class="controls">
+        <button id="cap-start" class="btn btn-primary" type="button" aria-pressed="false">Iniciar legendas</button>
+        <div class="field inline">
+          <label for="cap-lang">Idioma da fala</label>
+          <select id="cap-lang">
+            <option value="pt-BR" selected>Português (Brasil)</option>
+            <option value="en-US">Inglês (EUA)</option>
+            <option value="es-ES">Espanhol</option>
+          </select>
+        </div>
+        <div class="field inline">
+          <label for="cap-size">Tamanho das letras</label>
+          <input id="cap-size" type="range" min="1.25" max="4" step="0.25" value="2">
+        </div>
+      </div>
+
+      <p id="cap-status" class="muted" role="status">Pronto para iniciar.</p>
+      <div id="cap-log" class="captions-box" role="log" aria-live="polite" aria-label="Texto reconhecido" tabindex="0"></div>
+      <p id="cap-interim" class="captions-interim" aria-hidden="true"></p>
+
+      <div class="btn-row">
+        <button id="cap-copy" class="btn" type="button">Copiar texto</button>
+        <button id="cap-save" class="btn" type="button">Salvar em arquivo .txt</button>
+        <button id="cap-clear" class="btn" type="button">Limpar</button>
+      </div>
+      <p class="hint">O reconhecimento de voz é feito pelo navegador. Em alguns navegadores o áudio é enviado a um serviço online. A precisão varia com ruído, sotaque e distância.</p>
+    </section>
+
+    <!-- ALERTA DE SOM -->
+    <section data-view="alerta" aria-labelledby="h-snd" hidden>
+      <h1 id="h-snd" tabindex="-1">Alerta de som</h1>
+      <p class="lead">Quando o volume do ambiente passa do limite escolhido, o aplicativo mostra um aviso grande, pisca a tela e vibra o aparelho.</p>
+
+      <div class="controls">
+        <button id="snd-start" class="btn btn-primary" type="button" aria-pressed="false">Ativar alerta</button>
+        <button id="snd-test" class="btn" type="button">Testar o aviso</button>
+      </div>
+
+      <div class="field">
+        <label for="snd-threshold">Limite de volume: <output id="snd-threshold-out" for="snd-threshold">70%</output></label>
+        <input id="snd-threshold" type="range" min="20" max="95" step="5" value="70">
+        <p class="hint">Valores menores avisam com sons mais baixos.</p>
+      </div>
+
+      <div class="meter-block">
+        <span id="snd-meter-label" class="meter-label">Volume do ambiente</span>
+        <div id="snd-meter" class="meter" role="meter" aria-labelledby="snd-meter-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="snd-fill" class="meter-fill"></div>
+          <div id="snd-mark" class="meter-mark"></div>
+        </div>
+      </div>
+
+      <p id="snd-status" class="muted" role="status">O alerta está desligado.</p>
+
+      <h2>Avisos recentes</h2>
+      <ol id="snd-history" class="history"><li class="muted">Nenhum aviso ainda.</li></ol>
+
+      <aside class="notice notice-warn">
+        <p><strong>Limites importantes.</strong> O alerta mede apenas o volume, não identifica o tipo de som (campainha, alarme, choro). Mantenha esta página aberta e a tela ligada, e não use como único meio de segurança contra incêndio ou alarmes.</p>
+      </aside>
+    </section>
+
+    <!-- PROGRESSO -->
+    <section data-view="progresso" aria-labelledby="h-prog" hidden>
+      <h1 id="h-prog" tabindex="-1">Meu progresso</h1>
+
+      <div id="acct-prompt" class="acct-prompt">
+        <p id="acct-prompt-text">Você está usando o app sem conta. Seus favoritos e pontuações ficam neste aparelho.</p>
+        <button id="acct-open-progress" class="btn btn-primary" type="button" aria-haspopup="dialog">Criar conta ou entrar</button>
+      </div>
+
+      <dl id="stats" class="stats"></dl>
+
+      <h2>Sinais favoritos</h2>
+      <ul id="fav-list" class="grid sign-grid"></ul>
+      <p id="fav-empty" class="empty" hidden>Você ainda não favoritou nenhum sinal. No dicionário, use o botão de estrela.</p>
+
+      <h2>Lições</h2>
+      <div class="table-scroll">
+        <table class="table">
+          <caption class="sr-only">Melhor pontuação por lição</caption>
+          <thead><tr><th scope="col">Lição</th><th scope="col">Melhor pontuação</th><th scope="col">Tentativas</th></tr></thead>
+          <tbody id="attempt-rows"></tbody>
+        </table>
+      </div>
+
+      <h2>Enviar sugestão</h2>
+      <form id="feedback-form" class="feedback-form" novalidate>
+        <div class="field">
+          <label for="fb-message">Mensagem</label>
+          <textarea id="fb-message" rows="4" maxlength="1000" required aria-describedby="fb-hint"></textarea>
+          <p class="hint" id="fb-hint">Conte o que funcionou, o que faltou ou qual sinal deve ser corrigido.</p>
+        </div>
+        <div class="field">
+          <label for="fb-contact">Contato (opcional)</label>
+          <input id="fb-contact" type="text" maxlength="200" autocomplete="email" placeholder="E-mail ou WhatsApp, se quiser resposta">
+        </div>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+        <p id="fb-status" class="form-status" role="status"></p>
+      </form>
+
+      <h2>Dados neste aparelho</h2>
+      <p class="muted">Favoritos e pontuações ficam salvos neste aparelho e, quando há conexão, no servidor, ligados a um código anônimo.</p>
+      <button id="reset-data" class="btn btn-danger" type="button">Apagar meus dados</button>
+      <p id="reset-status" class="form-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sinaliza · protótipo de acessibilidade. Libras é a Língua Brasileira de Sinais, reconhecida pela Lei nº 10.436/2002.</p>
+    </div>
+  </footer>
+
+  <!-- Diálogo: detalhes do sinal -->
+  <dialog id="sign-dialog" class="dialog" aria-labelledby="sign-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="sign-title"></h2>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+      <div id="sign-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: mensagem em tela cheia -->
+  <dialog id="show-dialog" class="dialog dialog-full" aria-labelledby="show-label">
+    <div class="dialog-inner show-inner">
+      <p id="show-label" class="show-label">Mensagem para você</p>
+      <p id="show-text" class="show-text"></p>
+      <div class="btn-row">
+        <button id="show-speak" class="btn btn-primary" type="button">Falar em voz alta</button>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: opções de acessibilidade -->
+  <dialog id="a11y-dialog" class="dialog" aria-labelledby="a11y-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="a11y-title">Opções de acessibilidade</h2>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+
+      <div class="field">
+        <label for="opt-fontsize">Tamanho do texto: <output id="opt-fontsize-out" for="opt-fontsize">100%</output></label>
+        <input id="opt-fontsize" type="range" min="100" max="200" step="10" value="100">
+      </div>
+
+      <fieldset class="field">
+        <legend>Tema</legend>
+        <label class="choice"><input type="radio" name="opt-theme" value="auto" checked> Seguir o aparelho</label>
+        <label class="choice"><input type="radio" name="opt-theme" value="light"> Claro</label>
+        <label class="choice"><input type="radio" name="opt-theme" value="dark"> Escuro</label>
+      </fieldset>
+
+      <div class="switches">
+        <label class="choice"><input id="opt-contrast" type="checkbox"> Alto contraste</label>
+        <label class="choice"><input id="opt-motion" type="checkbox"> Reduzir animações</label>
+        <label class="choice"><input id="opt-spacing" type="checkbox"> Aumentar espaço entre letras e linhas</label>
+        <label class="choice"><input id="opt-flash" type="checkbox" checked> Piscar a tela nos alertas</label>
+        <label class="choice"><input id="opt-vibrate" type="checkbox" checked> Vibrar nos alertas</label>
+      </div>
+      <p class="hint">Com “Reduzir animações” ligado, o alerta de som usa só o aviso na tela e a vibração.</p>
+
+      <button id="opt-reset" class="btn" type="button">Restaurar padrões</button>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: conta (opcional) -->
+  <dialog id="auth-dialog" class="dialog" aria-labelledby="auth-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="auth-title">Entrar ou criar conta</h2>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+
+      <!-- Visitante: formulário -->
+      <div id="auth-guest">
+        <p class="hint">A conta é opcional. Com ela, seus favoritos e pontuações ficam salvos e acompanham você em outros aparelhos. O que você já favoritou neste aparelho vai junto.</p>
+        <p id="auth-offline" class="form-status is-error" hidden>Sem conexão com o servidor. Para criar conta ou entrar, é preciso estar conectado. Você pode continuar usando o app normalmente.</p>
+
+        <div class="auth-tabs" role="group" aria-label="Escolha uma opção">
+          <button id="auth-tab-login" class="btn" type="button" aria-pressed="true">Entrar</button>
+          <button id="auth-tab-register" class="btn" type="button" aria-pressed="false">Criar conta</button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div class="field" id="auth-name-field" hidden>
+            <label for="auth-name">Nome</label>
+            <input id="auth-name" type="text" autocomplete="name" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="auth-email">E-mail</label>
+            <input id="auth-email" type="email" autocomplete="email" inputmode="email" maxlength="254" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="auth-password">Senha</label>
+            <input id="auth-password" type="password" autocomplete="current-password" maxlength="128" aria-describedby="auth-password-hint">
+            <span id="auth-password-hint" class="hint" hidden>Pelo menos 8 caracteres.</span>
+          </div>
+          <label class="choice"><input id="auth-show" type="checkbox"> Mostrar a senha</label>
+          <p id="auth-status" class="form-status" role="alert"></p>
+          <button id="auth-submit" class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <!-- Logada: resumo -->
+      <div id="auth-user" hidden>
+        <p>Você entrou como <strong id="auth-user-name"></strong>.</p>
+        <p id="auth-user-email" class="hint"></p>
+        <p class="hint">Seus favoritos e pontuações estão salvos na sua conta.</p>
+        <p id="auth-user-status" class="form-status" role="alert"></p>
+        <div class="auth-actions">
+          <button id="auth-logout" class="btn" type="button">Sair</button>
+          <button id="auth-delete" class="btn btn-danger" type="button">Excluir minha conta</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script>
+(() => {
+'use strict';
+// ---- storage.js ----
+// Armazenamento local seguro: se o navegador bloquear o localStorage, usa a memória.
+const mem = new Map();
+const PREFIX = 'libras-acesso:';
+
+const storage = {
+  get(key, fallback = null) {
+    try {
+      const raw = localStorage.getItem(PREFIX + key);
+      if (raw !== null) return JSON.parse(raw);
+    } catch {
+      /* armazenamento indisponível */
+    }
+    return mem.has(key) ? mem.get(key) : fallback;
+  },
+  set(key, value) {
+    mem.set(key, value);
+    try {
+      localStorage.setItem(PREFIX + key, JSON.stringify(value));
+    } catch {
+      /* armazenamento indisponível */
+    }
+  },
+  remove(key) {
+    mem.delete(key);
+    try {
+      localStorage.removeItem(PREFIX + key);
+    } catch {
+      /* armazenamento indisponível */
+    }
+  }
+};
+
+/** Código anônimo deste aparelho (não identifica a pessoa). */
+function getUserId() {
+  let id = storage.get('userId');
+  if (!id) {
+    id = crypto.randomUUID ? crypto.randomUUID() : `u-${Math.random().toString(16).slice(2)}${Date.now().toString(16)}`;
+    storage.set('userId', id);
+  }
+  return id;
+}
+
+// ---- ui.js ----
+// Utilitários de interface.
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+
+/** Cria um elemento. Textos entram como texto (nunca como HTML), o que evita XSS. */
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attrs)) {
+    if (value === false || value == null) continue;
+    if (key === 'class') node.className = value;
+    else if (key === 'text') node.textContent = value;
+    else if (key === 'dataset') Object.assign(node.dataset, value);
+    else if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2).toLowerCase(), value);
+    else node.setAttribute(key, value === true ? '' : value);
+  }
+  for (const child of children.flat()) {
+    if (child == null || child === false) continue;
+    node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  }
+  return node;
+}
+
+let liveTimer;
+/** Anuncia uma mensagem para leitores de tela. */
+function announce(message, { assertive = false } = {}) {
+  const region = $(assertive ? '#live-assertive' : '#live-polite');
+  if (!region) return;
+  clearTimeout(liveTimer);
+  region.textContent = '';
+  liveTimer = setTimeout(() => {
+    region.textContent = message;
+  }, 60);
+}
+
+/** Minúsculas e sem acentos, para busca. */
+function normalize(text) {
+  return String(text ?? '')
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .toLowerCase()
+    .trim();
+}
+
+function formatTime(date = new Date()) {
+  return date.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+}
+
+function debounce(fn, ms = 200) {
+  let timer;
+  return (...args) => {
+    clearTimeout(timer);
+    timer = setTimeout(() => fn(...args), ms);
+  };
+}
+
+function shuffle(list) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function prefersReducedMotion() {
+  return document.documentElement.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
+function vibrate(pattern) {
+  if (document.documentElement.dataset.vibrate === 'off') return;
+  try {
+    navigator.vibrate?.(pattern);
+  } catch {
+    /* vibração indisponível */
+  }
+}
+
+/** Aceita só endereços http(s) ou relativos. Evita "javascript:" vindo do banco de dados. */
+function safeUrl(url) {
+  return typeof url === 'string' && /^(https?:\/\/|\/(?!\/))/i.test(url) ? url : null;
+}
+
+function openDialog(dialog) {
+  if (typeof dialog.showModal === 'function') {
+    if (!dialog.open) dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
+  }
+}
+
+function closeDialog(dialog) {
+  if (typeof dialog.close === 'function') dialog.close();
+  else dialog.removeAttribute('open');
+}
+
+/** Liga os botões [data-close] e o clique no fundo ao fechamento do diálogo. */
+function wireDialog(dialog) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) closeDialog(dialog);
+  });
+  dialog.querySelectorAll('[data-close]').forEach((button) => button.addEventListener('click', () => closeDialog(dialog)));
+}
+
+// ---- data.js ----
+// Gerado por backend/scripts/build.js a partir de backend/data/seed.json. Não edite à mão.
+const OFFLINE_DATA = {
+  "categories": [
+    {
+      "id": "saudacoes",
+      "name": "Saudações",
+      "icon": "👋"
+    },
+    {
+      "id": "basico",
+      "name": "Básico",
+      "icon": "💬"
+    },
+    {
+      "id": "saude",
+      "name": "Saúde e emergência",
+      "icon": "🚑"
+    },
+    {
+      "id": "casa",
+      "name": "Casa e família",
+      "icon": "🏠"
+    },
+    {
+      "id": "alimentos",
+      "name": "Comida e bebida",
+      "icon": "🍽️"
+    }
+  ],
+  "signs": [
+    {
+      "id": "oi",
+      "word": "Oi / Olá",
+      "category": "saudacoes",
+      "emoji": "👋",
+      "description": "Mão aberta perto da lateral da cabeça, com um pequeno aceno para fora.",
+      "tip": "Acompanhe com expressão facial amigável e contato visual.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "bom-dia",
+      "word": "Bom dia",
+      "category": "saudacoes",
+      "emoji": "🌅",
+      "description": "Sinal composto: BOM seguido de DIA.",
+      "tip": "Em Libras, a expressão facial faz parte do sinal.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "boa-tarde",
+      "word": "Boa tarde",
+      "category": "saudacoes",
+      "emoji": "🌇",
+      "description": "Sinal composto: BOM seguido de TARDE.",
+      "tip": "Mantenha o mesmo ritmo e expressão do cumprimento anterior.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "boa-noite",
+      "word": "Boa noite",
+      "category": "saudacoes",
+      "emoji": "🌙",
+      "description": "Sinal composto: BOM seguido de NOITE.",
+      "tip": "Serve para cumprimentar e para se despedir à noite.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "tchau",
+      "word": "Tchau",
+      "category": "saudacoes",
+      "emoji": "🙋",
+      "description": "Mão aberta com movimento de aceno de despedida.",
+      "tip": "O aceno é visível de longe, bom para chamar atenção.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "obrigado",
+      "word": "Obrigado(a)",
+      "category": "basico",
+      "emoji": "🙏",
+      "description": "Mão aberta toca perto do queixo e se afasta para frente.",
+      "tip": "O mesmo sinal vale para obrigado e obrigada.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "por-favor",
+      "word": "Por favor",
+      "category": "basico",
+      "emoji": "🤲",
+      "description": "Mão aberta sobre o peito, com movimento circular.",
+      "tip": "Use expressão gentil, ela muda o tom do pedido.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "desculpa",
+      "word": "Desculpa",
+      "category": "basico",
+      "emoji": "😔",
+      "description": "Movimento junto ao peito que expressa pedido de desculpas.",
+      "tip": "Confirme a configuração de mão com um instrutor de Libras.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "sim",
+      "word": "Sim",
+      "category": "basico",
+      "emoji": "✅",
+      "description": "Mão fechada balança para baixo e para cima, como um aceno de cabeça.",
+      "tip": "Acompanhe com um aceno de cabeça.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "nao",
+      "word": "Não",
+      "category": "basico",
+      "emoji": "❌",
+      "description": "Dedo indicador balança de um lado para o outro.",
+      "tip": "Acompanhe com um aceno de cabeça negativo.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "amigo",
+      "word": "Amigo(a)",
+      "category": "basico",
+      "emoji": "🤝",
+      "description": "As duas mãos se encontram à frente do corpo, indicando união.",
+      "tip": "Confirme a forma exata das mãos com um instrutor de Libras.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "onde",
+      "word": "Onde?",
+      "category": "basico",
+      "emoji": "❓",
+      "description": "Sinal de pergunta feito com a mão, acompanhado de expressão interrogativa.",
+      "tip": "Perguntas em Libras usam sobrancelhas franzidas e cabeça levemente inclinada.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "banheiro",
+      "word": "Banheiro",
+      "category": "basico",
+      "emoji": "🚻",
+      "description": "Sinal próprio para BANHEIRO, feito perto do corpo.",
+      "tip": "Adicione o vídeo do sinal validado para este item.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "ajuda",
+      "word": "Ajuda",
+      "category": "saude",
+      "emoji": "🆘",
+      "description": "Uma mão apoia a outra por baixo e ambas se movem para cima.",
+      "tip": "Em emergência, combine com expressão de urgência.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "medico",
+      "word": "Médico(a)",
+      "category": "saude",
+      "emoji": "🩺",
+      "description": "Dedos tocam o pulso, lembrando a verificação do pulso.",
+      "tip": "Vale para médico e médica.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "hospital",
+      "word": "Hospital",
+      "category": "saude",
+      "emoji": "🏥",
+      "description": "Sinal que remete a MÉDICO e a um local de atendimento.",
+      "tip": "Adicione o vídeo validado para mostrar a forma correta.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "emergencia",
+      "word": "Emergência",
+      "category": "saude",
+      "emoji": "🚨",
+      "description": "Sinal rápido e enfático, com expressão de urgência.",
+      "tip": "No Brasil: SAMU 192, Bombeiros 193, Polícia 190.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "dor",
+      "word": "Dor",
+      "category": "saude",
+      "emoji": "🤕",
+      "description": "Dedos indicadores se movem em direções opostas perto do local da dor.",
+      "tip": "Aponte o local do corpo onde dói.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "casa",
+      "word": "Casa",
+      "category": "casa",
+      "emoji": "🏠",
+      "description": "As duas mãos formam o telhado de uma casa.",
+      "tip": "O desenho do telhado ajuda a memorizar o sinal.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "familia",
+      "word": "Família",
+      "category": "casa",
+      "emoji": "👨‍👩‍👧",
+      "description": "Mãos desenham um círculo à frente do corpo, indicando um grupo unido.",
+      "tip": "Confirme a configuração de mão com um instrutor de Libras.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "bebe",
+      "word": "Bebê",
+      "category": "casa",
+      "emoji": "👶",
+      "description": "Os braços embalam um bebê imaginário.",
+      "tip": "Sinal icônico: imita o gesto de embalar.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "agua",
+      "word": "Água",
+      "category": "alimentos",
+      "emoji": "💧",
+      "description": "Movimento junto à boca que remete a água.",
+      "tip": "Confirme a configuração de mão com um instrutor de Libras.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "comer",
+      "word": "Comer",
+      "category": "alimentos",
+      "emoji": "🍽️",
+      "description": "Dedos juntos são levados à boca repetidamente.",
+      "tip": "Também pode significar comida, dependendo do contexto.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "beber",
+      "word": "Beber",
+      "category": "alimentos",
+      "emoji": "🥤",
+      "description": "A mão em formato de copo é levada à boca e inclina como se bebesse.",
+      "tip": "Sinal icônico: imita o gesto de beber.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    },
+    {
+      "id": "cafe",
+      "word": "Café",
+      "category": "alimentos",
+      "emoji": "☕",
+      "description": "Uma mão fechada gira ao lado da outra, como moer café.",
+      "tip": "O movimento imita um moedor manual.",
+      "videoUrl": null,
+      "imageUrl": null,
+      "validated": false
+    }
+  ],
+  "lessons": [
+    {
+      "id": "licao-saudacoes",
+      "title": "Saudações",
+      "description": "Cumprimentos para começar e encerrar uma conversa.",
+      "signIds": [
+        "oi",
+        "bom-dia",
+        "boa-tarde",
+        "boa-noite",
+        "tchau"
+      ]
+    },
+    {
+      "id": "licao-basico",
+      "title": "Educação e respostas",
+      "description": "Agradecer, pedir desculpas e responder sim ou não.",
+      "signIds": [
+        "obrigado",
+        "por-favor",
+        "desculpa",
+        "sim",
+        "nao"
+      ]
+    },
+    {
+      "id": "licao-saude",
+      "title": "Saúde e emergência",
+      "description": "Sinais para pedir ajuda e falar de saúde.",
+      "signIds": [
+        "ajuda",
+        "medico",
+        "hospital",
+        "emergencia",
+        "dor"
+      ]
+    },
+    {
+      "id": "licao-casa",
+      "title": "Casa e família",
+      "description": "Pessoas e lugares do dia a dia.",
+      "signIds": [
+        "casa",
+        "familia",
+        "bebe",
+        "amigo"
+      ]
+    },
+    {
+      "id": "licao-alimentos",
+      "title": "Comida e bebida",
+      "description": "Pedir e falar sobre alimentos e bebidas.",
+      "signIds": [
+        "agua",
+        "comer",
+        "beber",
+        "cafe"
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "f-ola",
+      "text": "Olá! Tudo bem?",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-bomdia",
+      "text": "Bom dia! Boa tarde! Boa noite!",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-nome",
+      "text": "Meu nome é…",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-prazer",
+      "text": "Prazer em conhecer!",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-licenca",
+      "text": "Com licença.",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-desculpa",
+      "text": "Desculpa.",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-repetir",
+      "text": "Pode repetir, por favor?",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-devagar",
+      "text": "Mais devagar, por favor.",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-entendi",
+      "text": "Entendi.",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-nao-entendi",
+      "text": "Não entendi.",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-espera",
+      "text": "Espera um pouco.",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-onde",
+      "text": "Fica onde? É perto?",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-custa",
+      "text": "Quanto custa?",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "f-ajuda",
+      "text": "Preciso de ajuda.",
+      "category": "frequentes",
+      "urgent": true
+    },
+    {
+      "id": "f-tchau",
+      "text": "Tchau! Até mais!",
+      "category": "frequentes",
+      "urgent": false
+    },
+    {
+      "id": "p-surdo",
+      "text": "Sou surdo(a). Por favor, escreva ou digite no celular para conversarmos.",
+      "category": "essencial",
+      "urgent": false
+    },
+    {
+      "id": "p-devagar",
+      "text": "Fale devagar e de frente para mim, por favor.",
+      "category": "essencial",
+      "urgent": false
+    },
+    {
+      "id": "p-interprete",
+      "text": "Preciso de um intérprete de Libras.",
+      "category": "essencial",
+      "urgent": false
+    },
+    {
+      "id": "p-escrever",
+      "text": "Você pode escrever, por favor?",
+      "category": "essencial",
+      "urgent": false
+    },
+    {
+      "id": "p-repetir",
+      "text": "Não entendi. Pode repetir por escrito?",
+      "category": "essencial",
+      "urgent": false
+    },
+    {
+      "id": "p-obrigado",
+      "text": "Muito obrigado(a)!",
+      "category": "essencial",
+      "urgent": false
+    },
+    {
+      "id": "p-medico",
+      "text": "Preciso de atendimento médico.",
+      "category": "saude",
+      "urgent": true
+    },
+    {
+      "id": "p-ambulancia",
+      "text": "Chame uma ambulância, por favor.",
+      "category": "saude",
+      "urgent": true
+    },
+    {
+      "id": "p-dor",
+      "text": "Estou com dor. Preciso de ajuda.",
+      "category": "saude",
+      "urgent": true
+    },
+    {
+      "id": "p-alergia",
+      "text": "Tenho alergia. Preciso avisar a equipe de saúde.",
+      "category": "saude",
+      "urgent": false
+    },
+    {
+      "id": "p-banheiro",
+      "text": "Onde fica o banheiro?",
+      "category": "cotidiano",
+      "urgent": false
+    },
+    {
+      "id": "p-preco",
+      "text": "Quanto custa? Pode digitar o valor?",
+      "category": "cotidiano",
+      "urgent": false
+    },
+    {
+      "id": "p-ajuda",
+      "text": "Pode me ajudar, por favor?",
+      "category": "cotidiano",
+      "urgent": false
+    },
+    {
+      "id": "p-saida",
+      "text": "Onde fica a saída?",
+      "category": "cotidiano",
+      "urgent": false
+    }
+  ]
+};
+
+// ---- api.js ----
+
+
+
+const TIMEOUT_MS = 6000;
+
+/**
+ * Cliente da API. Se o servidor não responder, o app continua funcionando
+ * com os dados de exemplo e guarda favoritos e pontuações no aparelho.
+ */
+const api = {
+  baseUrl: (window.APP_CONFIG && window.APP_CONFIG.API_URL) || '',
+  online: false,
+  deviceId: getUserId(), // código anônimo deste aparelho
+  userId: getUserId(), // vira o id da conta enquanto a pessoa estiver logada
+  token: null,
+  account: null, // { id, name, email } quando logada
+  onUnauthorized: null, // chamado quando o servidor recusa o login guardado
+
+  async request(path, { method = 'GET', body, timeout = TIMEOUT_MS } = {}) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(this.baseUrl + path, {
+        method,
+        signal: controller.signal,
+        headers: {
+          ...(body ? { 'Content-Type': 'application/json' } : {}),
+          ...(this.token ? { Authorization: `Bearer ${this.token}` } : {})
+        },
+        body: body ? JSON.stringify(body) : undefined
+      });
+      if (!response.ok) {
+        const error = new Error(`HTTP ${response.status}`);
+        error.status = response.status;
+        try {
+          error.serverMessage = (await response.json()).error;
+        } catch {
+          /* resposta sem JSON */
+        }
+        if (response.status === 401 && this.token && !path.startsWith('/api/auth/')) {
+          this.clearSession();
+          if (this.onUnauthorized) this.onUnauthorized();
+        }
+        throw error;
+      }
+      this.online = true;
+      return response.status === 204 ? null : await response.json();
+    } catch (error) {
+      if (!error.status) this.online = false; // erro de rede, não de validação
+      throw error;
+    } finally {
+      clearTimeout(timer);
+    }
+  },
+
+  async loadCatalog() {
+    // Aberto como arquivo local (duplo clique) e sem API_URL: não há servidor para chamar.
+    if (!this.baseUrl && location.protocol === 'file:') {
+      this.online = false;
+      return { ...OFFLINE_DATA, source: 'offline' };
+    }
+    try {
+      const [categories, signs, lessons, phrases] = await Promise.all([
+        this.request('/api/categories'),
+        this.request('/api/signs'),
+        this.request('/api/lessons'),
+        this.request('/api/phrases')
+      ]);
+      if (![categories, signs, lessons, phrases].every(Array.isArray)) throw new Error('Resposta inesperada');
+      return { categories, signs, lessons, phrases, source: 'server' };
+    } catch {
+      this.online = false;
+      return { ...OFFLINE_DATA, source: 'offline' };
+    }
+  },
+
+  async loadFavorites() {
+    const local = storage.get('favorites', []);
+    if (!this.online) return local;
+    try {
+      const remote = await this.request(`/api/users/${this.userId}/favorites`);
+      const merged = [...new Set([...remote, ...local])];
+      storage.set('favorites', merged);
+      // envia ao servidor o que só existia no aparelho
+      for (const id of local.filter((x) => !remote.includes(x))) {
+        this.request(`/api/users/${this.userId}/favorites/${encodeURIComponent(id)}`, { method: 'PUT' }).catch(() => {});
+      }
+      return merged;
+    } catch {
+      return local;
+    }
+  },
+
+  async setFavorite(signId, isFavorite) {
+    const list = new Set(storage.get('favorites', []));
+    if (isFavorite) list.add(signId);
+    else list.delete(signId);
+    storage.set('favorites', [...list]);
+    if (!this.online) return;
+    try {
+      await this.request(`/api/users/${this.userId}/favorites/${encodeURIComponent(signId)}`, {
+        method: isFavorite ? 'PUT' : 'DELETE'
+      });
+    } catch {
+      /* fica salvo no aparelho e sincroniza na próxima abertura */
+    }
+  },
+
+  async saveAttempt({ lessonId, score, total }) {
+    const record = { lessonId, score, total, createdAt: new Date().toISOString() };
+    const local = storage.get('attempts', []);
+    local.push(record);
+    storage.set('attempts', local.slice(-200));
+    if (this.online) {
+      try {
+        await this.request(`/api/users/${this.userId}/attempts`, { method: 'POST', body: { lessonId, score, total } });
+      } catch {
+        /* mantém só no aparelho */
+      }
+    }
+    return record;
+  },
+
+  async loadAttempts() {
+    const local = [...storage.get('attempts', [])].reverse();
+    if (!this.online) return local;
+    try {
+      const remote = await this.request(`/api/users/${this.userId}/attempts`);
+      return remote.length >= local.length ? remote : local;
+    } catch {
+      return local;
+    }
+  },
+
+  // ---- Conta (opcional) ----
+  applySession({ token, user, expiresAt }) {
+    this.token = token;
+    this.account = user;
+    this.userId = user.id;
+    storage.set('session', { token, user, expiresAt });
+  },
+
+  /** Esquece o login e limpa os dados em cache para a próxima pessoa que usar o aparelho. */
+  clearSession() {
+    this.token = null;
+    this.account = null;
+    this.userId = this.deviceId;
+    storage.remove('session');
+    storage.remove('favorites');
+    storage.remove('attempts');
+  },
+
+  async register({ name, email, password }) {
+    const res = await this.request('/api/auth/register', {
+      method: 'POST',
+      body: { name, email, password, anonymousId: this.deviceId }
+    });
+    this.applySession(res);
+    return res.user;
+  },
+
+  async login({ email, password }) {
+    const res = await this.request('/api/auth/login', { method: 'POST', body: { email, password, anonymousId: this.deviceId } });
+    this.applySession(res);
+    return res.user;
+  },
+
+  async logout() {
+    if (this.token && this.online) await this.request('/api/auth/logout', { method: 'POST' }).catch(() => {});
+    this.clearSession();
+  },
+
+  async deleteAccount() {
+    await this.request('/api/auth/me', { method: 'DELETE' });
+    this.clearSession();
+  },
+
+  /** Retoma o login guardado neste aparelho. Sem servidor, mantém a conta até a rede voltar. */
+  async restoreSession() {
+    const saved = storage.get('session');
+    if (!saved?.token || !saved.user) return;
+    if (saved.expiresAt && Date.parse(saved.expiresAt) <= Date.now()) {
+      this.clearSession();
+      return;
+    }
+    this.token = saved.token;
+    this.account = saved.user;
+    this.userId = saved.user.id;
+    if (!this.online) return;
+    try {
+      const { user } = await this.request('/api/auth/me');
+      this.account = user;
+    } catch (error) {
+      if (error.status === 401) this.clearSession();
+    }
+  },
+
+  /** Pergunta à Lia (IA no servidor). Lança erro se o servidor ou a IA não estiverem disponíveis. */
+  async askAssistant(message, history) {
+    return this.request('/api/assistant', { method: 'POST', body: { message, history }, timeout: 25000 });
+  },
+
+  async sendFeedback({ message, contact }) {
+    return this.request('/api/feedback', { method: 'POST', body: { userId: this.userId, message, contact } });
+  },
+
+  /** Apaga favoritos e pontuações no aparelho e, se possível, no servidor. */
+  async deleteMyData() {
+    storage.remove('favorites');
+    storage.remove('attempts');
+    if (!this.online) return { server: false };
+    try {
+      await this.request(`/api/users/${this.userId}`, { method: 'DELETE' });
+      return { server: true };
+    } catch {
+      return { server: false };
+    }
+  }
+};
+
+// ---- state.js ----
+
+
+
+// Estado compartilhado entre as telas.
+const state = {
+  signs: [],
+  categories: [],
+  lessons: [],
+  phrases: [],
+  favorites: new Set(),
+  attempts: [],
+  source: 'offline'
+};
+
+const bus = new EventTarget();
+const emit = (name, detail) => bus.dispatchEvent(new CustomEvent(name, { detail }));
+const on = (name, handler) => bus.addEventListener(name, (event) => handler(event.detail));
+
+const categoryName = (id) => state.categories.find((c) => c.id === id)?.name ?? id;
+const signById = (id) => state.signs.find((s) => s.id === id);
+
+async function toggleFavorite(signId) {
+  const nowFavorite = !state.favorites.has(signId);
+  if (nowFavorite) state.favorites.add(signId);
+  else state.favorites.delete(signId);
+  announce(nowFavorite ? 'Adicionado aos favoritos.' : 'Removido dos favoritos.');
+  emit('favorites', { signId, nowFavorite });
+  await api.setFavorite(signId, nowFavorite);
+  return nowFavorite;
+}
+
+// ---- a11y.js ----
+
+
+
+const DEFAULT_SETTINGS = { fontScale: 100, theme: 'auto', contrast: false, motion: false, spacing: false, flash: true, vibrate: true };
+const settings = { ...DEFAULT_SETTINGS, ...storage.get('settings', {}) };
+
+let themeApplied = false;
+
+function applySettings() {
+  const root = document.documentElement;
+  root.style.setProperty('--fs', String(settings.fontScale / 100));
+
+  // Só mexe no tema se a pessoa escolheu um (ou se fomos nós que o definimos antes).
+  if (settings.theme !== 'auto') {
+    root.setAttribute('data-theme', settings.theme);
+    themeApplied = true;
+  } else if (themeApplied) {
+    root.removeAttribute('data-theme');
+    themeApplied = false;
+  }
+
+  root.dataset.contrast = settings.contrast ? 'high' : 'normal';
+  root.dataset.motion = settings.motion ? 'reduce' : 'normal';
+  root.dataset.spacing = settings.spacing ? 'wide' : 'normal';
+  root.dataset.flash = settings.flash ? 'on' : 'off';
+  root.dataset.vibrate = settings.vibrate ? 'on' : 'off';
+}
+
+function syncControls() {
+  $('#opt-fontsize').value = settings.fontScale;
+  $('#opt-fontsize-out').textContent = `${settings.fontScale}%`;
+  document.querySelectorAll('input[name="opt-theme"]').forEach((radio) => {
+    radio.checked = radio.value === settings.theme;
+  });
+  $('#opt-contrast').checked = settings.contrast;
+  $('#opt-motion').checked = settings.motion;
+  $('#opt-spacing').checked = settings.spacing;
+  $('#opt-flash').checked = settings.flash;
+  $('#opt-vibrate').checked = settings.vibrate;
+}
+
+function update(patch) {
+  Object.assign(settings, patch);
+  storage.set('settings', settings);
+  applySettings();
+}
+
+function initA11y() {
+  applySettings();
+  syncControls();
+
+  const dialog = $('#a11y-dialog');
+  wireDialog(dialog);
+  $('#a11y-open').addEventListener('click', () => openDialog(dialog));
+
+  $('#opt-fontsize').addEventListener('input', (event) => {
+    const value = Number(event.target.value);
+    $('#opt-fontsize-out').textContent = `${value}%`;
+    update({ fontScale: value });
+  });
+  document.querySelectorAll('input[name="opt-theme"]').forEach((radio) => {
+    radio.addEventListener('change', () => update({ theme: radio.value }));
+  });
+  $('#opt-contrast').addEventListener('change', (e) => update({ contrast: e.target.checked }));
+  $('#opt-motion').addEventListener('change', (e) => update({ motion: e.target.checked }));
+  $('#opt-spacing').addEventListener('change', (e) => update({ spacing: e.target.checked }));
+  $('#opt-flash').addEventListener('change', (e) => update({ flash: e.target.checked }));
+  $('#opt-vibrate').addEventListener('change', (e) => update({ vibrate: e.target.checked }));
+  $('#opt-reset').addEventListener('click', () => {
+    update({ ...DEFAULT_SETTINGS });
+    syncControls();
+  });
+}
+
+// ---- router.js ----
+
+
+
+const VIEWS = {
+  inicio: 'Início',
+  dicionario: 'Dicionário',
+  alfabeto: 'Alfabeto',
+  aprender: 'Aprender',
+  comunicar: 'Comunicar',
+  legendas: 'Legendas ao vivo',
+  alerta: 'Alerta de som',
+  progresso: 'Meu progresso'
+};
+
+let firstNavigation = true;
+
+function navigate() {
+  const requested = location.hash.replace('#', '');
+  const view = Object.hasOwn(VIEWS, requested) ? requested : 'inicio';
+
+  $$('[data-view]').forEach((section) => {
+    section.hidden = section.dataset.view !== view;
+  });
+  $$('.main-nav a').forEach((link) => {
+    if (link.getAttribute('href') === `#${view}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  });
+  document.title = `${VIEWS[view]} · Sinaliza`;
+  window.scrollTo(0, 0);
+
+  // Depois da primeira carga, leva o foco para o título da nova página.
+  if (!firstNavigation) {
+    $(`[data-view="${view}"] h1`)?.focus();
+    announce(`Página ${VIEWS[view]}`);
+  }
+  firstNavigation = false;
+  emit('route', view);
+}
+
+function initRouter() {
+  window.addEventListener('hashchange', navigate);
+  navigate();
+}
+
+// ---- dictionary.js ----
+
+
+
+let dictCategory = 'todos';
+
+const favLabel = (sign, isFavorite) => (isFavorite ? `Remover ${sign.word} dos favoritos` : `Adicionar ${sign.word} aos favoritos`);
+
+/** Botão de estrela dos cartões. */
+function favIconButton(sign) {
+  const isFavorite = state.favorites.has(sign.id);
+  return el(
+    'button',
+    {
+      type: 'button',
+      class: 'fav-btn',
+      'data-fav': sign.id,
+      'aria-pressed': String(isFavorite),
+      'aria-label': favLabel(sign, isFavorite),
+      onclick: () => toggleFavorite(sign.id)
+    },
+    el('span', { 'aria-hidden': 'true', text: isFavorite ? '★' : '☆' })
+  );
+}
+
+/** Botão de texto do diálogo de detalhes. */
+function favTextButton(sign) {
+  const isFavorite = state.favorites.has(sign.id);
+  return el('button', {
+    type: 'button',
+    class: 'btn',
+    'data-favtext': sign.id,
+    'aria-pressed': String(isFavorite),
+    onclick: () => toggleFavorite(sign.id),
+    text: isFavorite ? '★ Nos favoritos' : '☆ Favoritar'
+  });
+}
+
+/** Atualiza todos os botões de favorito visíveis. */
+function syncFavButtons() {
+  document.querySelectorAll('[data-fav]').forEach((button) => {
+    const sign = signById(button.dataset.fav);
+    if (!sign) return;
+    const isFavorite = state.favorites.has(sign.id);
+    button.setAttribute('aria-pressed', String(isFavorite));
+    button.setAttribute('aria-label', favLabel(sign, isFavorite));
+    button.firstChild.textContent = isFavorite ? '★' : '☆';
+  });
+  document.querySelectorAll('[data-favtext]').forEach((button) => {
+    const isFavorite = state.favorites.has(button.dataset.favtext);
+    button.setAttribute('aria-pressed', String(isFavorite));
+    button.textContent = isFavorite ? '★ Nos favoritos' : '☆ Favoritar';
+  });
+}
+
+function signCard(sign) {
+  const colorIndex = Math.max(0, state.categories.findIndex((c) => c.id === sign.category)) % 5;
+  return el(
+    'li',
+    { class: 'sign-card', 'data-c': String(colorIndex + 1) },
+    el(
+      'button',
+      { type: 'button', class: 'sign-open', onclick: () => openSignDialog(sign.id) },
+      el('span', { class: 'sign-emoji', 'aria-hidden': 'true', text: sign.emoji ?? '' }),
+      el('span', { class: 'sign-word', text: sign.word }),
+      el('span', { class: 'sign-cat', text: categoryName(sign.category) })
+    ),
+    favIconButton(sign)
+  );
+}
+
+function buildSignMedia(sign) {
+  const video = safeUrl(sign.videoUrl);
+  const image = safeUrl(sign.imageUrl);
+
+  if (video) {
+    const player = el('video', {
+      controls: true,
+      playsinline: true,
+      preload: 'metadata',
+      src: video,
+      'aria-label': `Vídeo do sinal ${sign.word}`
+    });
+    const slow = el('button', {
+      type: 'button',
+      class: 'btn',
+      'aria-pressed': 'false',
+      text: 'Ver em câmera lenta',
+      onclick: (event) => {
+        const enable = player.playbackRate !== 0.5;
+        player.playbackRate = enable ? 0.5 : 1;
+        event.currentTarget.setAttribute('aria-pressed', String(enable));
+        event.currentTarget.textContent = enable ? 'Câmera lenta ligada' : 'Ver em câmera lenta';
+      }
+    });
+    return el('div', { class: 'sign-media' }, player, slow);
+  }
+  if (image) {
+    return el('div', { class: 'sign-media' }, el('img', { src: image, alt: `Sinal de ${sign.word} em Libras` }));
+  }
+  return el(
+    'div',
+    { class: 'sign-media' },
+    el('span', { class: 'big', 'aria-hidden': 'true', text: sign.emoji ?? '' }),
+    el('p', { class: 'muted', text: 'O vídeo deste sinal ainda não foi adicionado.' })
+  );
+}
+
+function openSignDialog(id) {
+  const sign = signById(id);
+  if (!sign) return;
+  const dialog = $('#sign-dialog');
+  $('#sign-title').textContent = sign.word;
+
+  $('#sign-body').replaceChildren(
+    buildSignMedia(sign),
+    el('p', {}, el('span', { class: `badge ${sign.validated ? 'ok' : 'warn'}`, text: sign.validated ? 'Revisado por intérprete' : 'Exemplo, ainda sem revisão' })),
+    el('h3', { text: 'Como fazer' }),
+    el('p', { text: sign.description }),
+    sign.tip ? el('p', { class: 'muted', text: `Dica: ${sign.tip}` }) : null,
+    el('p', { class: 'muted', text: `Categoria: ${categoryName(sign.category)}` }),
+    el(
+      'div',
+      { class: 'btn-row' },
+      favTextButton(sign),
+      el('button', {
+        type: 'button',
+        class: 'btn',
+        text: 'Ver soletração',
+        onclick: () => {
+          closeDialog(dialog);
+          emit('spell', sign.word);
+          location.hash = '#alfabeto';
+        }
+      })
+    )
+  );
+  openDialog(dialog);
+}
+
+function initDictionary() {
+  const input = $('#dict-search');
+  const chips = $('#dict-chips');
+  const grid = $('#dict-grid');
+  const status = $('#dict-status');
+  const empty = $('#dict-empty');
+
+  wireDialog($('#sign-dialog'));
+
+  const filters = [{ id: 'todos', name: 'Todos' }, { id: 'favoritos', name: 'Favoritos' }, ...state.categories];
+  chips.replaceChildren(
+    ...filters.map((filter) =>
+      el('button', {
+        type: 'button',
+        class: 'chip-btn',
+        'data-filter': filter.id,
+        'aria-pressed': String(filter.id === dictCategory),
+        text: filter.name,
+        onclick: () => {
+          dictCategory = filter.id;
+          chips.querySelectorAll('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.filter === dictCategory)));
+          render();
+        }
+      })
+    )
+  );
+
+  function matches(sign) {
+    if (dictCategory === 'favoritos' && !state.favorites.has(sign.id)) return false;
+    if (dictCategory !== 'todos' && dictCategory !== 'favoritos' && sign.category !== dictCategory) return false;
+    const term = normalize(input.value);
+    return !term || normalize(`${sign.word} ${sign.description} ${categoryName(sign.category)}`).includes(term);
+  }
+
+  function render() {
+    const list = state.signs.filter(matches).sort((a, b) => a.word.localeCompare(b.word, 'pt-BR'));
+    grid.replaceChildren(...list.map(signCard));
+    empty.hidden = list.length > 0;
+    status.textContent = list.length === 1 ? '1 sinal encontrado' : `${list.length} sinais encontrados`;
+  }
+
+  input.addEventListener('input', debounce(render, 200));
+  on('favorites', () => {
+    syncFavButtons();
+    if (dictCategory === 'favoritos') {
+      render();
+      input.focus();
+    }
+  });
+  render();
+}
+
+// ---- alphabet.js ----
+
+
+
+const LETTERS = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'];
+
+// Emojis que lembram a forma da mão, só para letras em que a semelhança é clara.
+// São aproximações: o emoji não reproduz o sinal oficial. Para imagens oficiais, use ALPHABET_IMAGE_BASE.
+const HAND_HINTS = {
+  A: { emoji: '✊', text: 'punho fechado, polegar ao lado' },
+  B: { emoji: '✋', text: 'mão aberta, dedos juntos' },
+  D: { emoji: '☝️', text: 'indicador para cima' },
+  F: { emoji: '👌', text: 'polegar e indicador em círculo' },
+  R: { emoji: '🤞', text: 'indicador e médio cruzados' },
+  V: { emoji: '✌️', text: 'indicador e médio em V' },
+  Y: { emoji: '🤙', text: 'polegar e mínimo estendidos' }
+};
+
+function initAlphabet() {
+  const input = $('#spell-input');
+  const stage = $('#spell-stage');
+  const count = $('#spell-count');
+  const tiles = $('#spell-tiles');
+  const prev = $('#spell-prev');
+  const next = $('#spell-next');
+  const play = $('#spell-play');
+  const speed = $('#spell-speed');
+  const grid = $('#alpha-grid');
+  const imageBase = window.APP_CONFIG?.ALPHABET_IMAGE_BASE;
+
+  let chars = []; // letras e espaços da palavra
+  let letterPositions = []; // índices de `chars` que são letras
+  let pos = 0; // posição atual dentro de letterPositions
+  let timer = null;
+
+  function showLetter(letter) {
+    stage.replaceChildren();
+    if (imageBase) {
+      stage.append(
+        el('img', {
+          src: `${imageBase}/${letter}.png`,
+          alt: '',
+          onerror: (event) => {
+            event.currentTarget.remove();
+            stage.textContent = letter;
+          }
+        })
+      );
+    } else {
+      const hint = HAND_HINTS[letter];
+      stage.replaceChildren(
+        el('span', { text: letter }),
+        hint ? el('span', { class: 'hand-emoji', text: hint.emoji }) : null,
+        hint ? el('span', { class: 'hand-text', text: `Mão aproximada: ${hint.text}` }) : el('span', { class: 'hand-text', text: 'Sem emoji parecido. Veja o sinal em vídeo ou com um instrutor.' })
+      );
+    }
+  }
+
+  function renderTiles() {
+    tiles.replaceChildren(
+      ...chars.map((char, index) => {
+        if (char === ' ') return el('li', { class: 'tile-gap', 'aria-hidden': 'true' });
+        const step = letterPositions.indexOf(index);
+        return el(
+          'li',
+          {},
+          el('button', {
+            type: 'button',
+            class: 'tile',
+            'data-step': String(step),
+            'aria-label': `Letra ${char}, ${step + 1} de ${letterPositions.length}`,
+            text: char,
+            onclick: () => {
+              stopPlay();
+              pos = step;
+              update();
+            }
+          })
+        );
+      })
+    );
+  }
+
+  function update() {
+    const has = letterPositions.length > 0;
+    prev.disabled = !has || pos === 0;
+    next.disabled = !has || pos >= letterPositions.length - 1;
+    play.disabled = !has;
+    if (!has) {
+      stage.textContent = '?';
+      count.textContent = 'Digite uma palavra para começar.';
+      return;
+    }
+    const letter = chars[letterPositions[pos]];
+    showLetter(letter);
+    count.textContent = `Letra ${letter}, ${pos + 1} de ${letterPositions.length}`;
+    tiles.querySelectorAll('.tile').forEach((tile) => {
+      if (Number(tile.dataset.step) === pos) tile.setAttribute('aria-current', 'true');
+      else tile.removeAttribute('aria-current');
+    });
+  }
+
+  function stopPlay() {
+    clearInterval(timer);
+    timer = null;
+    play.setAttribute('aria-pressed', 'false');
+    play.textContent = 'Reproduzir soletração';
+  }
+
+  function startPlay() {
+    if (!letterPositions.length) return;
+    if (pos >= letterPositions.length - 1) pos = 0;
+    update();
+    play.setAttribute('aria-pressed', 'true');
+    play.textContent = 'Pausar';
+    timer = setInterval(() => {
+      if (pos >= letterPositions.length - 1) {
+        stopPlay();
+        return;
+      }
+      pos += 1;
+      update();
+    }, Number(speed.value));
+  }
+
+  function parse() {
+    stopPlay();
+    chars = [...normalize(input.value).replace(/\s+/g, ' ')].filter((c) => /[a-z ]/.test(c)).map((c) => c.toUpperCase());
+    letterPositions = chars.map((c, i) => (c === ' ' ? -1 : i)).filter((i) => i >= 0);
+    pos = 0;
+    renderTiles();
+    update();
+  }
+
+  input.addEventListener('input', debounce(parse, 150));
+  $('#spell-form').addEventListener('submit', (event) => event.preventDefault());
+  prev.addEventListener('click', () => {
+    stopPlay();
+    pos = Math.max(0, pos - 1);
+    update();
+  });
+  next.addEventListener('click', () => {
+    stopPlay();
+    pos = Math.min(letterPositions.length - 1, pos + 1);
+    update();
+  });
+  play.addEventListener('click', () => (timer ? stopPlay() : startPlay()));
+  speed.addEventListener('change', () => {
+    if (timer) {
+      stopPlay();
+      startPlay();
+    }
+  });
+
+  grid.replaceChildren(
+    ...LETTERS.map((letter) =>
+      el(
+        'li',
+        {},
+        el('button', {
+          type: 'button',
+          class: 'tile',
+          'aria-label': `Mostrar a letra ${letter}`,
+          text: HAND_HINTS[letter] ? `${letter} ${HAND_HINTS[letter].emoji}` : letter,
+          onclick: () => {
+            stopPlay();
+            showLetter(letter);
+            count.textContent = `Letra ${letter} do alfabeto`;
+            tiles.querySelectorAll('.tile').forEach((tile) => tile.removeAttribute('aria-current'));
+            stage.scrollIntoView?.({ block: 'center' });
+          }
+        })
+      )
+    )
+  );
+
+  // Vindo do dicionário: "Ver soletração"
+  on('spell', (word) => {
+    input.value = word;
+    parse();
+  });
+
+  update();
+}
+
+// ---- learn.js ----
+
+
+
+
+function initLearn() {
+  const list = $('#lesson-list');
+  const panel = $('#lessons-panel');
+  const quizEl = $('#quiz');
+  let quiz = null; // { lesson, questions, index, score }
+
+  function bestFor(lessonId) {
+    const tries = state.attempts.filter((a) => a.lessonId === lessonId);
+    if (!tries.length) return null;
+    return tries.reduce((best, a) => (a.score / a.total > best.score / best.total ? a : best));
+  }
+
+  function renderLessons() {
+    list.replaceChildren(
+      ...state.lessons.map((lesson, index) => {
+        const best = bestFor(lesson.id);
+        return el(
+          'li',
+          { class: 'lesson-card', 'data-c': String((index % 5) + 1) },
+          el('h2', { text: lesson.title }),
+          el('p', { text: lesson.description }),
+          el(
+            'p',
+            {},
+            el('span', { class: 'badge', text: `${lesson.signIds.length} sinais` }),
+            ' ',
+            best
+              ? el('span', { class: 'badge ok', text: `Melhor: ${best.score} de ${best.total}` })
+              : el('span', { class: 'badge', text: 'Ainda não praticada' })
+          ),
+          el('button', {
+            type: 'button',
+            class: 'btn btn-primary',
+            'aria-label': `${best ? 'Praticar de novo' : 'Começar'} a lição ${lesson.title}`,
+            text: best ? 'Praticar de novo' : 'Começar',
+            onclick: () => startLesson(lesson)
+          })
+        );
+      })
+    );
+  }
+
+  function buildQuestions(lesson) {
+    const lessonSigns = lesson.signIds.map(signById).filter(Boolean);
+    return shuffle(lessonSigns).map((sign) => {
+      const others = shuffle(state.signs.filter((s) => s.id !== sign.id));
+      const distractors = [...others.filter((s) => s.category === sign.category), ...others.filter((s) => s.category !== sign.category)].slice(0, 3);
+      return { sign, options: shuffle([sign, ...distractors]) };
+    });
+  }
+
+  function showQuiz(show) {
+    panel.hidden = show;
+    quizEl.hidden = !show;
+  }
+
+  function backToLessons() {
+    quiz = null;
+    renderLessons();
+    showQuiz(false);
+    $('#h-apr').focus();
+  }
+
+  function startLesson(lesson) {
+    const questions = buildQuestions(lesson);
+    if (questions.length === 0) return;
+    quiz = { lesson, questions, index: 0, score: 0 };
+    showQuiz(true);
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    const question = quiz.questions[quiz.index];
+    const total = quiz.questions.length;
+
+    const legend = el('legend', { tabindex: '-1', text: `Pergunta ${quiz.index + 1} de ${total}: qual palavra combina com esta descrição?` });
+    const feedback = el('p', { class: 'feedback', role: 'status' });
+    const submit = el('button', { type: 'submit', class: 'btn btn-primary', text: 'Responder' });
+
+    const options = el(
+      'div',
+      { class: 'options' },
+      ...question.options.map((option) =>
+        el(
+          'label',
+          { class: 'option', dataset: { id: option.id } },
+          el('input', { type: 'radio', name: 'answer', value: option.id }),
+          el('span', { text: option.word }),
+          el('span', { class: 'mark', 'aria-hidden': 'true' })
+        )
+      )
+    );
+
+    const form = el(
+      'form',
+      { class: 'quiz-box', novalidate: true },
+      el('fieldset', {}, legend, el('p', { class: 'prompt', text: question.sign.description }), options),
+      feedback,
+      el('div', { class: 'btn-row' }, submit, el('button', { type: 'button', class: 'btn', text: 'Sair da lição', onclick: backToLessons }))
+    );
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const chosen = form.querySelector('input[name="answer"]:checked');
+      if (!chosen) {
+        feedback.textContent = 'Escolha uma opção antes de responder.';
+        return;
+      }
+      const correct = chosen.value === question.sign.id;
+      if (correct) quiz.score += 1;
+
+      form.querySelectorAll('.option').forEach((label) => {
+        label.querySelector('input').disabled = true;
+        const mark = label.querySelector('.mark');
+        if (label.dataset.id === question.sign.id) {
+          label.classList.add('correct');
+          mark.textContent = '✔ Correta';
+        } else if (label.dataset.id === chosen.value) {
+          label.classList.add('wrong');
+          mark.textContent = '✖ Sua resposta';
+        }
+      });
+      feedback.textContent = correct ? 'Correto! Muito bem.' : `Quase. A resposta certa é “${question.sign.word}”.`;
+
+      const isLast = quiz.index === total - 1;
+      const nextButton = el('button', {
+        type: 'button',
+        class: 'btn btn-primary',
+        text: isLast ? 'Ver resultado' : 'Próxima pergunta',
+        onclick: () => {
+          quiz.index += 1;
+          if (isLast) finishQuiz();
+          else renderQuestion();
+        }
+      });
+      submit.replaceWith(nextButton);
+      nextButton.focus();
+    });
+
+    quizEl.replaceChildren(
+      el('div', { class: 'quiz-head' }, el('h2', { text: quiz.lesson.title }), el('p', { class: 'muted', text: `Acertos até agora: ${quiz.score}` })),
+      form
+    );
+    legend.focus();
+  }
+
+  async function finishQuiz() {
+    const { lesson, score, questions } = quiz;
+    const total = questions.length;
+    const record = await api.saveAttempt({ lessonId: lesson.id, score, total });
+    state.attempts.unshift(record);
+    emit('progress');
+
+    const ratio = score / total;
+    const message =
+      ratio === 1
+        ? 'Perfeito! Você acertou todas.'
+        : ratio >= 0.6
+          ? 'Bom trabalho! Revise os sinais que errou e tente de novo.'
+          : 'Continue praticando. Abra o dicionário para rever os sinais desta lição.';
+
+    quizEl.replaceChildren(
+      el(
+        'div',
+        { class: 'quiz-box' },
+        el('h2', { id: 'quiz-result', tabindex: '-1', text: `Resultado: ${lesson.title}` }),
+        el('p', { class: 'result-score', text: `${score} de ${total}` }),
+        el('p', { text: message }),
+        el(
+          'div',
+          { class: 'btn-row' },
+          el('button', { type: 'button', class: 'btn btn-primary', text: 'Tentar de novo', onclick: () => startLesson(lesson) }),
+          el('button', { type: 'button', class: 'btn', text: 'Voltar às lições', onclick: backToLessons })
+        )
+      )
+    );
+    $('#quiz-result').focus();
+    announce(`Lição concluída: ${score} de ${total}.`);
+  }
+
+  on('progress', renderLessons);
+  renderLessons();
+}
+
+// ---- communicate.js ----
+
+
+
+const PHRASE_GROUPS = {
+  frequentes: 'Mais usadas',
+  essencial: 'Essenciais',
+  saude: 'Saúde e emergência',
+  cotidiano: 'Dia a dia'
+};
+
+function initCommunicate() {
+  const groups = $('#phrase-groups');
+  const dialog = $('#show-dialog');
+  const text = $('#show-text');
+  const speakButton = $('#show-speak');
+  const form = $('#custom-form');
+  const custom = $('#custom-text');
+
+  wireDialog(dialog);
+
+  const canSpeak = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+  speakButton.hidden = !canSpeak;
+
+  function show(message) {
+    text.textContent = message;
+    openDialog(dialog);
+  }
+
+  speakButton.addEventListener('click', () => {
+    speechSynthesis.cancel();
+    const utterance = new SpeechSynthesisUtterance(text.textContent);
+    utterance.lang = 'pt-BR';
+    speechSynthesis.speak(utterance);
+  });
+  dialog.addEventListener('close', () => {
+    if (canSpeak) speechSynthesis.cancel();
+  });
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const message = custom.value.trim();
+    if (!message) {
+      announce('Escreva uma mensagem primeiro.');
+      custom.focus();
+      return;
+    }
+    show(message);
+  });
+
+  groups.replaceChildren(
+    ...Object.entries(PHRASE_GROUPS)
+      .map(([key, title]) => {
+        const phrases = state.phrases.filter((p) => p.category === key);
+        if (!phrases.length) return null;
+        return el(
+          'section',
+          { 'aria-labelledby': `pg-${key}` },
+          el('h2', { id: `pg-${key}`, text: title }),
+          el(
+            'ul',
+            { class: 'grid phrase-grid' },
+            ...phrases.map((phrase) =>
+              el(
+                'li',
+                {},
+                el(
+                  'button',
+                  { type: 'button', class: `phrase-btn${phrase.urgent ? ' urgent' : ''}`, onclick: () => show(phrase.text) },
+                  phrase.urgent ? el('span', { class: 'phrase-tag', text: 'Urgente' }) : null,
+                  el('span', { text: phrase.text })
+                )
+              )
+            )
+          )
+        );
+      })
+      .filter(Boolean)
+  );
+}
+
+// ---- captions.js ----
+
+
+function initCaptions() {
+  const SpeechRecognitionApi = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const startButton = $('#cap-start');
+  const langSelect = $('#cap-lang');
+  const sizeRange = $('#cap-size');
+  const log = $('#cap-log');
+  const interim = $('#cap-interim');
+  const status = $('#cap-status');
+  const lines = []; // { time, text }
+
+  const setStatus = (message) => {
+    status.textContent = message;
+  };
+
+  sizeRange.addEventListener('input', () => {
+    document.documentElement.style.setProperty('--caption-size', `${sizeRange.value}rem`);
+  });
+  document.documentElement.style.setProperty('--caption-size', `${sizeRange.value}rem`);
+
+  function addLine(textValue) {
+    const time = formatTime();
+    lines.push({ time, text: textValue });
+    log.append(el('p', { class: 'caption-line' }, el('time', { text: time }), textValue));
+    log.scrollTop = log.scrollHeight;
+  }
+
+  const allText = () => lines.map((l) => `[${l.time}] ${l.text}`).join('\n');
+
+  $('#cap-clear').addEventListener('click', () => {
+    lines.length = 0;
+    log.replaceChildren();
+    interim.textContent = '';
+    setStatus('Texto limpo.');
+  });
+
+  $('#cap-copy').addEventListener('click', async () => {
+    if (!lines.length) {
+      setStatus('Ainda não há texto para copiar.');
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(allText());
+      setStatus('Texto copiado.');
+    } catch {
+      const area = el('textarea', { 'aria-hidden': 'true', style: 'position:fixed;opacity:0' });
+      area.value = allText();
+      document.body.append(area);
+      area.select();
+      const ok = document.execCommand?.('copy');
+      area.remove();
+      setStatus(ok ? 'Texto copiado.' : 'Não foi possível copiar. Selecione o texto e copie manualmente.');
+    }
+  });
+
+  $('#cap-save').addEventListener('click', () => {
+    if (!lines.length) {
+      setStatus('Ainda não há texto para salvar.');
+      return;
+    }
+    const blob = new Blob([allText()], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = el('a', { href: url, download: `legendas-${new Date().toISOString().slice(0, 10)}.txt` });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    setStatus('Arquivo gerado.');
+  });
+
+  if (!SpeechRecognitionApi) {
+    $('#cap-unsupported').hidden = false;
+    startButton.disabled = true;
+    setStatus('Reconhecimento de voz indisponível neste navegador.');
+    return;
+  }
+
+  let recognition = null;
+  let running = false;
+  let restartTimer = null;
+
+  function stop(message = 'Legendas paradas.') {
+    running = false;
+    clearTimeout(restartTimer);
+    try {
+      recognition?.stop();
+    } catch {
+      /* já parado */
+    }
+    interim.textContent = '';
+    startButton.textContent = 'Iniciar legendas';
+    startButton.setAttribute('aria-pressed', 'false');
+    setStatus(message);
+  }
+
+  function start() {
+    recognition = new SpeechRecognitionApi();
+    recognition.lang = langSelect.value;
+    recognition.continuous = true;
+    recognition.interimResults = true;
+
+    recognition.onstart = () => setStatus('Ouvindo. Fale perto do microfone.');
+    recognition.onresult = (event) => {
+      let partial = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const result = event.results[i];
+        const piece = result[0].transcript.trim();
+        if (result.isFinal) {
+          if (piece) addLine(piece);
+        } else {
+          partial += `${piece} `;
+        }
+      }
+      interim.textContent = partial.trim();
+    };
+    recognition.onerror = (event) => {
+      if (event.error === 'no-speech' || event.error === 'aborted') return;
+      if (event.error === 'not-allowed' || event.error === 'service-not-allowed') {
+        stop('O acesso ao microfone foi negado. Libere a permissão nas configurações do navegador.');
+      } else if (event.error === 'network') {
+        stop('Sem conexão com o serviço de reconhecimento de voz. Verifique a internet.');
+      } else {
+        setStatus(`Erro no reconhecimento de voz (${event.error}).`);
+      }
+    };
+    recognition.onend = () => {
+      // O navegador encerra após silêncio; reinicia enquanto a pessoa quiser legendas.
+      if (!running) return;
+      restartTimer = setTimeout(() => {
+        try {
+          recognition.start();
+        } catch {
+          /* já iniciado */
+        }
+      }, 250);
+    };
+
+    running = true;
+    startButton.textContent = 'Parar legendas';
+    startButton.setAttribute('aria-pressed', 'true');
+    try {
+      recognition.start();
+    } catch {
+      stop('Não foi possível iniciar o reconhecimento de voz.');
+    }
+  }
+
+  startButton.addEventListener('click', () => (running ? stop() : start()));
+  langSelect.addEventListener('change', () => {
+    if (running) {
+      stop('Trocando o idioma…');
+      start();
+    }
+  });
+}
+
+// ---- soundalert.js ----
+
+
+let toastTimer;
+
+/** Aviso visual grande, tela piscando (suave) e vibração. */
+function fireAlert(message) {
+  const toast = $('#alert-toast');
+  toast.textContent = message;
+  toast.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => {
+    toast.hidden = true;
+  }, 7000);
+
+  const flash = $('#flash');
+  if (!prefersReducedMotion() && document.documentElement.dataset.flash !== 'off') {
+    flash.classList.remove('on');
+    void flash.offsetWidth; // reinicia a animação
+    flash.classList.add('on');
+  }
+  vibrate([300, 120, 300, 120, 300]);
+}
+
+function initSoundAlert() {
+  const startButton = $('#snd-start');
+  const testButton = $('#snd-test');
+  const range = $('#snd-threshold');
+  const rangeOut = $('#snd-threshold-out');
+  const meter = $('#snd-meter');
+  const fill = $('#snd-fill');
+  const mark = $('#snd-mark');
+  const status = $('#snd-status');
+  const history = $('#snd-history');
+  const chip = $('#alert-chip');
+
+  let stream = null;
+  let audioContext = null;
+  let analyser = null;
+  let samples = null;
+  let timer = null;
+  let lastFire = 0;
+  let lastAria = 0;
+  let eventCount = 0;
+  let threshold = Number(range.value);
+
+  const setStatus = (message) => {
+    status.textContent = message;
+  };
+
+  function syncThreshold() {
+    threshold = Number(range.value);
+    mark.style.left = `${threshold}%`;
+    rangeOut.textContent = `${threshold}%`;
+  }
+  syncThreshold();
+  range.addEventListener('input', syncThreshold);
+
+  $('#flash').addEventListener('animationend', (event) => event.currentTarget.classList.remove('on'));
+
+  function addHistory(message) {
+    if (eventCount === 0) history.replaceChildren();
+    eventCount += 1;
+    history.prepend(el('li', { text: `${formatTime()}: ${message}` }));
+    while (history.children.length > 20) history.lastChild.remove();
+  }
+
+  function sample() {
+    analyser.getByteTimeDomainData(samples);
+    let sum = 0;
+    for (let i = 0; i < samples.length; i++) {
+      const v = (samples[i] - 128) / 128;
+      sum += v * v;
+    }
+    const rms = Math.sqrt(sum / samples.length);
+    const db = 20 * Math.log10(Math.max(rms, 1e-5));
+    const level = Math.max(0, Math.min(100, Math.round(((db + 60) / 60) * 100))); // -60 dB = 0%, 0 dB = 100%
+    fill.style.width = `${level}%`;
+
+    const now = Date.now();
+    if (now - lastAria > 500) {
+      meter.setAttribute('aria-valuenow', String(level));
+      lastAria = now;
+    }
+    if (level >= threshold && now - lastFire > 3000) {
+      lastFire = now;
+      const message = `Som alto detectado às ${formatTime()}`;
+      fireAlert(message);
+      addHistory('som alto detectado.');
+    }
+  }
+
+  async function start() {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setStatus('Este navegador não permite usar o microfone. No celular, abra o app por uma conexão segura (https).');
+      return;
+    }
+    try {
+      stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false }
+      });
+    } catch (error) {
+      setStatus(
+        error?.name === 'NotAllowedError'
+          ? 'O acesso ao microfone foi negado. Libere a permissão nas configurações do navegador.'
+          : 'Não foi possível acessar o microfone.'
+      );
+      return;
+    }
+    const AudioContextApi = window.AudioContext || window.webkitAudioContext;
+    audioContext = new AudioContextApi();
+    if (audioContext.state === 'suspended') await audioContext.resume();
+    analyser = audioContext.createAnalyser();
+    analyser.fftSize = 1024;
+    audioContext.createMediaStreamSource(stream).connect(analyser);
+    samples = new Uint8Array(analyser.fftSize);
+
+    timer = setInterval(sample, 100);
+    startButton.textContent = 'Desativar alerta';
+    startButton.setAttribute('aria-pressed', 'true');
+    chip.hidden = false;
+    setStatus('Alerta ativo. Mantenha esta página aberta e a tela ligada.');
+  }
+
+  function stop() {
+    clearInterval(timer);
+    timer = null;
+    stream?.getTracks().forEach((track) => track.stop());
+    audioContext?.close?.();
+    stream = null;
+    audioContext = null;
+    fill.style.width = '0%';
+    meter.setAttribute('aria-valuenow', '0');
+    startButton.textContent = 'Ativar alerta';
+    startButton.setAttribute('aria-pressed', 'false');
+    chip.hidden = true;
+    setStatus('O alerta está desligado.');
+  }
+
+  startButton.addEventListener('click', () => (timer ? stop() : start()));
+  testButton.addEventListener('click', () => {
+    fireAlert('Teste: assim será o aviso de som.');
+    addHistory('teste do aviso.');
+  });
+}
+
+// ---- progress.js ----
+
+
+
+
+
+function initProgress() {
+  const stats = $('#stats');
+  const favList = $('#fav-list');
+  const favEmpty = $('#fav-empty');
+  const rows = $('#attempt-rows');
+
+  const stat = (label, value) => el('div', { class: 'stat' }, el('dt', { text: label }), el('dd', { text: String(value) }));
+
+  function bestOf(lessonId) {
+    const tries = state.attempts.filter((a) => a.lessonId === lessonId);
+    if (!tries.length) return { best: null, count: 0 };
+    return { best: tries.reduce((b, a) => (a.score / a.total > b.score / b.total ? a : b)), count: tries.length };
+  }
+
+  function render() {
+    const summaries = state.lessons.map((lesson) => ({ lesson, ...bestOf(lesson.id) }));
+    const practiced = summaries.filter((s) => s.best);
+    const average = practiced.length ? Math.round((practiced.reduce((sum, s) => sum + s.best.score / s.best.total, 0) / practiced.length) * 100) : null;
+
+    stats.replaceChildren(
+      stat('Sinais favoritos', state.favorites.size),
+      stat('Lições praticadas', `${practiced.length} de ${state.lessons.length}`),
+      stat('Média das melhores notas', average === null ? '—' : `${average}%`),
+      stat('Tentativas', state.attempts.length)
+    );
+
+    const favorites = [...state.favorites].map(signById).filter(Boolean).sort((a, b) => a.word.localeCompare(b.word, 'pt-BR'));
+    favList.replaceChildren(...favorites.map(signCard));
+    favEmpty.hidden = favorites.length > 0;
+
+    rows.replaceChildren(
+      ...summaries.map(({ lesson, best, count }) =>
+        el('tr', {}, el('th', { scope: 'row', text: lesson.title }), el('td', { text: best ? `${best.score} de ${best.total}` : '—' }), el('td', { text: String(count) }))
+      )
+    );
+  }
+
+  on('progress', render);
+  on('favorites', render);
+  render();
+
+  // Sugestões
+  const form = $('#feedback-form');
+  const message = $('#fb-message');
+  const contact = $('#fb-contact');
+  const fbStatus = $('#fb-status');
+  const setFbStatus = (text, kind) => {
+    fbStatus.textContent = text;
+    fbStatus.className = `form-status${kind ? ` is-${kind}` : ''}`;
+  };
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const text = message.value.trim();
+    if (text.length < 3) {
+      setFbStatus('Escreva uma mensagem com pelo menos 3 letras.', 'error');
+      message.focus();
+      return;
+    }
+    const submit = form.querySelector('button[type="submit"]');
+    submit.disabled = true;
+    try {
+      await api.sendFeedback({ message: text, contact: contact.value.trim() || undefined });
+      setFbStatus('Obrigado! Sua mensagem foi enviada.', 'ok');
+      form.reset();
+    } catch {
+      setFbStatus('Não foi possível enviar agora. Verifique a conexão com o servidor e tente de novo.', 'error');
+    } finally {
+      submit.disabled = false;
+    }
+  });
+
+  // Apagar dados (confirmação em dois toques, sem janelas do navegador)
+  const reset = $('#reset-data');
+  const resetStatus = $('#reset-status');
+  let armed = null;
+  reset.addEventListener('click', async () => {
+    if (!armed) {
+      reset.textContent = 'Toque de novo para confirmar';
+      armed = setTimeout(() => {
+        armed = null;
+        reset.textContent = 'Apagar meus dados';
+      }, 5000);
+      return;
+    }
+    clearTimeout(armed);
+    armed = null;
+    reset.textContent = 'Apagar meus dados';
+    const { server } = await api.deleteMyData();
+    state.favorites = new Set();
+    state.attempts = [];
+    emit('favorites', {});
+    emit('progress');
+    resetStatus.className = 'form-status is-ok';
+    resetStatus.textContent = server ? 'Seus dados foram apagados neste aparelho e no servidor.' : 'Seus dados foram apagados neste aparelho. Não foi possível apagar no servidor agora.';
+  });
+}
+
+// ---- avatar.js ----
+// Boneca 2D "Lia": desenho em SVG com braços articulados e animação por quadros-chave.
+// Ângulos em graus. Em um braço apontando para baixo, rotate(θ) leva a ponta para (-sen θ, cos θ).
+// O braço do lado direito da tela usa ângulos negativos para abrir para fora e para cima.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const COLORS = { skin: '#e0ac84', hair: '#2b2118', shirt: '#0b5fa5', sleeve: '#084a82', eye: '#1b1b1b' };
+
+function svgEl(tag, attrs = {}, ...children) {
+  const node = document.createElementNS(SVG_NS, tag);
+  for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, String(value));
+  children.flat().forEach((child) => child && node.append(child));
+  return node;
+}
+
+const REST_POSE = { rs: -6, re: -4, rh: 'fist', ls: -6, le: -4, lh: 'fist' };
+
+// Animações de DEMONSTRAÇÃO. Não foram revisadas por intérpretes de Libras.
+// Cada quadro: t = instante em ms; pose = valores que mudam a partir dali.
+const BACK_TO_REST = { rs: -6, re: -4, rh: 'fist' };
+const SIGN_MOTIONS = {
+  tchau: [
+    { t: 450, pose: { rs: -150, re: 0, rh: 'open' } },
+    { t: 750, pose: { re: 28 } },
+    { t: 1050, pose: { re: -28 } },
+    { t: 1350, pose: { re: 28 } },
+    { t: 1650, pose: { re: -28 } },
+    { t: 1950, pose: { re: 0 } },
+    { t: 2450, pose: BACK_TO_REST }
+  ],
+  oi: [
+    { t: 450, pose: { rs: -165, re: -35, rh: 'open' } },
+    { t: 700, pose: { re: -55 } },
+    { t: 950, pose: { re: -35 } },
+    { t: 1200, pose: { re: -55 } },
+    { t: 1450, pose: { re: -35 } },
+    { t: 1950, pose: BACK_TO_REST }
+  ],
+  sim: [
+    { t: 450, pose: { rs: 25, re: 150, rh: 'fist' } },
+    { t: 700, pose: { rs: 40 } },
+    { t: 950, pose: { rs: 25 } },
+    { t: 1200, pose: { rs: 40 } },
+    { t: 1450, pose: { rs: 25 } },
+    { t: 1950, pose: BACK_TO_REST }
+  ],
+  nao: [
+    { t: 450, pose: { rs: 25, re: 150, rh: 'index' } },
+    { t: 700, pose: { re: 125 } },
+    { t: 950, pose: { re: 175 } },
+    { t: 1200, pose: { re: 125 } },
+    { t: 1450, pose: { re: 175 } },
+    { t: 1700, pose: { re: 150 } },
+    { t: 2200, pose: BACK_TO_REST }
+  ]
+};
+
+function buildHand(prefix) {
+  const skin = { fill: COLORS.skin };
+  const finger = { stroke: COLORS.skin, 'stroke-width': 3.6, 'stroke-linecap': 'round' };
+  const open = svgEl(
+    'g',
+    { 'data-hand': `${prefix}-open` },
+    svgEl('ellipse', { cx: 0, cy: 8, rx: 7.5, ry: 8, ...skin }),
+    ...[-5.2, -1.8, 1.8, 5.2].map((x) => svgEl('line', { x1: x, y1: 14, x2: x, y2: 25, ...finger }))
+  );
+  const fist = svgEl('g', { 'data-hand': `${prefix}-fist` }, svgEl('circle', { cx: 0, cy: 8, r: 8.5, ...skin }));
+  const index = svgEl(
+    'g',
+    { 'data-hand': `${prefix}-index` },
+    svgEl('circle', { cx: 0, cy: 8, r: 8.5, ...skin }),
+    svgEl('line', { x1: 0, y1: 13, x2: 0, y2: 31, ...finger, 'stroke-width': 4.2 })
+  );
+  return [open, fist, index];
+}
+
+function buildArm(prefix, shoulderTransform) {
+  const arm = svgEl('g', { transform: shoulderTransform });
+  const upper = svgEl('g', { 'data-part': `${prefix}-upper` });
+  const fore = svgEl('g', { 'data-part': `${prefix}-fore`, transform: 'translate(0 45)' });
+  upper.append(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 45, stroke: COLORS.sleeve, 'stroke-width': 15, 'stroke-linecap': 'round' }));
+  fore.append(svgEl('line', { x1: 0, y1: 0, x2: 0, y2: 38, stroke: COLORS.sleeve, 'stroke-width': 13, 'stroke-linecap': 'round' }));
+  const hand = svgEl('g', { transform: 'translate(0 38)' }, ...buildHand(prefix));
+  fore.append(hand);
+  upper.append(fore);
+  arm.append(upper);
+  return arm;
+}
+
+/** Ícone só do rosto, para o botão flutuante. */
+function createFaceIcon() {
+  return svgEl(
+    'svg',
+    { viewBox: '40 20 120 110', width: 56, height: 56, 'aria-hidden': 'true', focusable: 'false' },
+    svgEl('circle', { cx: 100, cy: 75, r: 52, fill: COLORS.shirt }),
+    svgEl('circle', { cx: 100, cy: 72, r: 36, fill: COLORS.skin }),
+    svgEl('path', { d: 'M64 68c0-24 16-38 36-38s36 14 36 38c-8-14-20-20-36-20s-28 6-36 20z', fill: COLORS.hair }),
+    svgEl('circle', { cx: 86, cy: 74, r: 3.8, fill: COLORS.eye }),
+    svgEl('circle', { cx: 114, cy: 74, r: 3.8, fill: COLORS.eye }),
+    svgEl('path', { d: 'M88 90q12 9 24 0', fill: 'none', stroke: COLORS.eye, 'stroke-width': 3, 'stroke-linecap': 'round' })
+  );
+}
+
+/** Cria a boneca dentro de `container` e devolve os controles. */
+function createAvatar(container, { reducedMotion = () => false } = {}) {
+  const pose = { ...REST_POSE };
+
+  const torso = svgEl('rect', { x: 58, y: 108, width: 84, height: 100, rx: 28, fill: COLORS.shirt });
+  const rightArm = buildArm('r', 'translate(138 128)');
+  const leftArm = buildArm('l', 'translate(62 128) scale(-1 1)');
+  const eyeL = svgEl('circle', { cx: 86, cy: 70, r: 3.8, fill: COLORS.eye });
+  const eyeR = svgEl('circle', { cx: 114, cy: 70, r: 3.8, fill: COLORS.eye });
+  const mouth = svgEl('ellipse', { cx: 100, cy: 89, rx: 8, ry: 2.2, fill: '#7a2e2e' });
+  const head = svgEl(
+    'g',
+    { 'data-part': 'head' },
+    svgEl('rect', { x: 90, y: 100, width: 20, height: 14, fill: COLORS.skin }),
+    svgEl('circle', { cx: 100, cy: 68, r: 36, fill: COLORS.skin }),
+    svgEl('path', { d: 'M64 64c0-24 16-38 36-38s36 14 36 38c-8-14-20-20-36-20s-28 6-36 20z', fill: COLORS.hair }),
+    eyeL,
+    eyeR,
+    mouth
+  );
+
+  const svg = svgEl(
+    'svg',
+    { viewBox: '0 0 200 210', class: 'lia-svg', 'aria-hidden': 'true', focusable: 'false' },
+    svgEl('g', { class: 'lia-body' }, torso, head, leftArm, rightArm)
+  );
+  container.replaceChildren(svg);
+
+  const parts = {
+    rUpper: svg.querySelector('[data-part="r-upper"]'),
+    rFore: svg.querySelector('[data-part="r-fore"]'),
+    lUpper: svg.querySelector('[data-part="l-upper"]'),
+    lFore: svg.querySelector('[data-part="l-fore"]')
+  };
+  const hands = [...svg.querySelectorAll('[data-hand]')];
+
+  function apply() {
+    parts.rUpper.setAttribute('transform', `rotate(${pose.rs})`);
+    parts.rFore.setAttribute('transform', `translate(0 45) rotate(${pose.re})`);
+    parts.lUpper.setAttribute('transform', `rotate(${pose.ls})`);
+    parts.lFore.setAttribute('transform', `translate(0 45) rotate(${pose.le})`);
+    for (const hand of hands) {
+      const [side, shape] = hand.dataset.hand.split('-');
+      hand.style.display = pose[`${side}h`] === shape ? '' : 'none';
+    }
+  }
+  apply();
+
+  let token = 0;
+  let talkTimer = null;
+
+  /** Executa os quadros-chave. Resolve true se terminou, false se foi interrompido. */
+  function play(frames) {
+    const id = ++token;
+    const full = [{ t: 0, pose: { ...pose } }];
+    let current = { ...pose };
+    for (const frame of frames) {
+      current = { ...current, ...frame.pose };
+      full.push({ t: frame.t, pose: { ...current } });
+    }
+    const end = full[full.length - 1].t;
+    const start = performance.now();
+    return new Promise((resolve) => {
+      function tick(now) {
+        if (id !== token) return resolve(false);
+        const t = Math.min(now - start, end);
+        let i = 0;
+        while (i < full.length - 2 && full[i + 1].t <= t) i++;
+        const a = full[i];
+        const b = full[i + 1];
+        const span = b.t - a.t || 1;
+        const k = Math.max(0, Math.min(1, (t - a.t) / span));
+        const ease = k < 0.5 ? 2 * k * k : 1 - (-2 * k + 2) ** 2 / 2;
+        for (const key of Object.keys(pose)) {
+          const from = a.pose[key];
+          const to = b.pose[key];
+          pose[key] = typeof from === 'number' ? from + (to - from) * ease : k >= 1 ? to : from;
+        }
+        apply();
+        if (t >= end) return resolve(true);
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    });
+  }
+
+  function stop() {
+    token++;
+    Object.assign(pose, REST_POSE);
+    apply();
+  }
+
+  function setTalking(on) {
+    clearInterval(talkTimer);
+    talkTimer = null;
+    mouth.setAttribute('ry', '2.2');
+    if (!on) return;
+    let open = false;
+    talkTimer = setInterval(() => {
+      open = !open;
+      mouth.setAttribute('ry', open ? '6' : '2.2');
+    }, 140);
+  }
+
+  // Piscar de olhos (desligado com "reduzir animações")
+  setInterval(() => {
+    if (reducedMotion()) return;
+    for (const eye of [eyeL, eyeR]) eye.setAttribute('ry', '0.6');
+    setTimeout(() => {
+      for (const eye of [eyeL, eyeR]) eye.removeAttribute('ry');
+    }, 120);
+  }, 4200);
+
+  return { play, stop, setTalking, hasMotion: (id) => Object.hasOwn(SIGN_MOTIONS, id), motion: (id) => SIGN_MOTIONS[id] };
+}
+
+// ---- assistant.js ----
+
+
+
+
+
+
+const QUICK = ['Oi', 'Tchau', 'Sim', 'Não', 'Como se diz obrigado?', 'Água'];
+const MAX_SIGNED = 3;
+
+/** Resposta sem IA: procura palavras da mensagem no catálogo de sinais do app. */
+function localAnswer(message) {
+  const text = ` ${normalize(message).replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ')} `;
+  const found = [];
+  for (const sign of state.signs) {
+    const names = sign.word.split('/').map((part) => normalize(part.replace(/\(.*?\)/g, '').replace(/[?!]/g, '')));
+    if (names.some((name) => name && text.includes(` ${name} `))) found.push(sign);
+  }
+  const signs = found.slice(0, MAX_SIGNED).map((s) => s.id);
+  if (found.length === 0) {
+    return {
+      reply: 'Ainda não tenho esse sinal no app. Você pode soletrar a palavra na aba Alfabeto ou procurar no Dicionário. Para frases completas, peça ajuda a um intérprete de Libras.',
+      signs
+    };
+  }
+  const names = found.slice(0, MAX_SIGNED).map((s) => s.word).join(', ');
+  return { reply: `Encontrei: ${names}. Toque em “Ver sinal” para ler como fazer.`, signs };
+}
+
+function initAssistant() {
+  const history = []; // { role, content }, últimas mensagens
+  let open = false;
+  let busy = false;
+  let greeted = false;
+
+  const launcher = el(
+    'button',
+    { type: 'button', class: 'lia-launcher', 'aria-expanded': 'false', 'aria-controls': 'lia-panel', 'aria-label': 'Conversar com a Lia, assistente de Libras' },
+    createFaceIcon(),
+    el('span', { class: 'lia-launcher-text', text: 'Lia' })
+  );
+
+  const stage = el('div', { class: 'lia-stage' });
+  const caption = el('p', { class: 'lia-caption', 'aria-hidden': 'true' });
+  const log = el('div', { class: 'lia-log', role: 'log', 'aria-live': 'polite', 'aria-label': 'Conversa com a Lia', tabindex: '0' });
+  const input = el('input', { id: 'lia-input', type: 'text', maxlength: '500', autocomplete: 'off', placeholder: 'Escreva uma palavra ou frase' });
+  const sendBtn = el('button', { type: 'submit', class: 'btn btn-primary', text: 'Enviar' });
+  const signToggle = el('input', { id: 'lia-sign-toggle', type: 'checkbox', checked: true });
+  const closeBtn = el('button', { type: 'button', class: 'btn', text: 'Fechar', 'aria-label': 'Fechar a conversa com a Lia' });
+  const chips = el(
+    'div',
+    { class: 'lia-chips', role: 'group', 'aria-label': 'Mensagens rápidas' },
+    ...QUICK.map((q) => el('button', { type: 'button', class: 'chip-btn', text: q, onclick: () => send(q) }))
+  );
+
+  const form = el(
+    'form',
+    { class: 'lia-form', novalidate: true },
+    el('label', { class: 'sr-only', for: 'lia-input', text: 'Mensagem para a Lia' }),
+    input,
+    sendBtn
+  );
+
+  const panel = el(
+    'section',
+    { id: 'lia-panel', class: 'lia-panel', role: 'dialog', 'aria-labelledby': 'lia-title', hidden: true },
+    el('div', { class: 'lia-head' }, el('h2', { id: 'lia-title', text: 'Lia, assistente de Libras' }), closeBtn),
+    stage,
+    caption,
+    el('p', { class: 'lia-note', text: 'Ela sinaliza Oi, Tchau, Sim e Não em animações de demonstração, que ainda não foram revisadas por intérpretes. Os outros sinais aparecem em texto no dicionário.' }),
+    log,
+    chips,
+    form,
+    el('label', { class: 'choice', for: 'lia-sign-toggle' }, signToggle, 'A Lia sinaliza as respostas')
+  );
+
+  document.body.append(launcher, panel);
+
+  const avatar = createAvatar(stage, { reducedMotion: prefersReducedMotion });
+
+  function addMessage(role, text, signIds = []) {
+    const bubble = el('div', { class: `lia-msg ${role}` }, el('span', { class: 'lia-who', text: role === 'user' ? 'Você' : 'Lia' }), el('p', { text }));
+    const actions = signIds.map(signById).filter(Boolean);
+    if (actions.length) {
+      const row = el('div', { class: 'lia-actions' });
+      for (const sign of actions) {
+        row.append(el('button', { type: 'button', class: 'btn', text: `Ver sinal: ${sign.word}`, onclick: () => openSignDialog(sign.id) }));
+        if (avatar.hasMotion(sign.id)) {
+          row.append(el('button', { type: 'button', class: 'btn', text: `▶ Lia sinaliza: ${sign.word}`, onclick: () => signOne(sign) }));
+        }
+      }
+      bubble.append(row);
+    }
+    log.append(bubble);
+    log.scrollTop = log.scrollHeight;
+    return bubble;
+  }
+
+  async function signOne(sign) {
+    caption.textContent = `Lia sinalizando: ${sign.word} (demonstração)`;
+    announce(`Lia está sinalizando ${sign.word}.`);
+    await avatar.play(avatar.motion(sign.id));
+    caption.textContent = '';
+  }
+
+  async function signAll(signIds) {
+    const playable = signIds.map(signById).filter((s) => s && avatar.hasMotion(s.id)).slice(0, MAX_SIGNED);
+    for (const sign of playable) await signOne(sign);
+  }
+
+  async function getAnswer(message) {
+    if (api.online) {
+      try {
+        const answer = await api.askAssistant(message, history.slice(-6));
+        if (answer && typeof answer.reply === 'string') {
+          return { reply: answer.reply, signs: (answer.signs || []).filter((id) => signById(id)), source: 'ia' };
+        }
+      } catch {
+        /* sem IA ou sem servidor: usa a resposta local abaixo */
+      }
+    }
+    return { ...localAnswer(message), source: 'local' };
+  }
+
+  async function send(raw) {
+    const message = String(raw ?? '').trim();
+    if (!message || busy) return;
+    busy = true;
+    sendBtn.disabled = true;
+    input.value = '';
+    addMessage('user', message);
+    const thinking = addMessage('lia', 'Pensando…');
+    caption.textContent = 'Lia está pensando…';
+
+    const answer = await getAnswer(message);
+    thinking.remove();
+    history.push({ role: 'user', content: message }, { role: 'assistant', content: answer.reply });
+    history.splice(0, Math.max(0, history.length - 6));
+
+    addMessage('lia', answer.reply, answer.signs);
+    caption.textContent = '';
+    avatar.setTalking(true);
+    const talkMs = Math.min(3000, 400 + answer.reply.length * 22);
+    await new Promise((resolve) => setTimeout(resolve, talkMs));
+    avatar.setTalking(false);
+
+    if (signToggle.checked) await signAll(answer.signs);
+
+    busy = false;
+    sendBtn.disabled = false;
+    input.focus();
+  }
+
+  function setOpen(next) {
+    open = next;
+    panel.hidden = !open;
+    launcher.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (!greeted) {
+        greeted = true;
+        addMessage('lia', 'Oi! Eu sou a Lia. Escreva uma palavra ou frase e eu mostro o sinal, quando eu souber. Tudo o que eu disser também aparece em texto.', ['oi']);
+        if (signToggle.checked) avatar.play(avatar.motion('oi'));
+      }
+      input.focus();
+    } else {
+      avatar.stop();
+      avatar.setTalking(false);
+      caption.textContent = '';
+      launcher.focus();
+    }
+  }
+
+  launcher.addEventListener('click', () => setOpen(!open));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  panel.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') {
+      event.stopPropagation();
+      setOpen(false);
+    }
+  });
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    send(input.value);
+  });
+  signToggle.addEventListener('change', () => {
+    if (!signToggle.checked) avatar.stop();
+  });
+}
+
+// ---- auth.js ----
+
+
+
+
+/** Conta opcional: o app abre normal; entrar só serve para guardar favoritos e pontuações na nuvem. */
+function initAuth() {
+  const dialog = $('#auth-dialog');
+  wireDialog(dialog);
+
+  const guestPanel = $('#auth-guest');
+  const userPanel = $('#auth-user');
+  const form = $('#auth-form');
+  const nameField = $('#auth-name-field');
+  const nameInput = $('#auth-name');
+  const emailInput = $('#auth-email');
+  const passwordInput = $('#auth-password');
+  const passwordHint = $('#auth-password-hint');
+  const status = $('#auth-status');
+  const submit = $('#auth-submit');
+  const tabLogin = $('#auth-tab-login');
+  const tabRegister = $('#auth-tab-register');
+  const userStatus = $('#auth-user-status');
+  const deleteBtn = $('#auth-delete');
+
+  let mode = 'login';
+  let busy = false;
+  let confirmingDelete = false;
+
+  const setStatus = (node, text, kind) => {
+    node.textContent = text;
+    node.className = `form-status${kind ? ` is-${kind}` : ''}`;
+  };
+
+  function setMode(next) {
+    mode = next;
+    const register = mode === 'register';
+    tabLogin.setAttribute('aria-pressed', String(!register));
+    tabRegister.setAttribute('aria-pressed', String(register));
+    nameField.hidden = !register;
+    passwordHint.hidden = !register;
+    passwordInput.autocomplete = register ? 'new-password' : 'current-password';
+    submit.textContent = register ? 'Criar conta' : 'Entrar';
+    setStatus(status, '');
+  }
+
+  function refresh() {
+    const user = api.account;
+    guestPanel.hidden = Boolean(user);
+    userPanel.hidden = !user;
+    $('#auth-title').textContent = user ? 'Minha conta' : 'Entrar ou criar conta';
+    $('#auth-offline').hidden = api.online || Boolean(user);
+
+    $('#acct-open').textContent = user ? `Conta: ${user.name.split(' ')[0]}` : 'Entrar ou criar conta';
+
+    $('#acct-prompt-text').textContent = user
+      ? `Você entrou como ${user.name}. Seus favoritos e pontuações estão salvos na sua conta.`
+      : 'Você está usando o app sem conta. Seus favoritos e pontuações ficam neste aparelho.';
+    $('#acct-open-progress').textContent = user ? 'Minha conta' : 'Criar conta ou entrar';
+    $('#acct-open-progress').classList.toggle('btn-primary', !user);
+
+    if (user) {
+      $('#auth-user-name').textContent = user.name;
+      $('#auth-user-email').textContent = user.email;
+    }
+  }
+
+  function resetDelete() {
+    confirmingDelete = false;
+    deleteBtn.textContent = 'Excluir minha conta';
+    setStatus(userStatus, '');
+  }
+
+  /** Depois de entrar ou sair, recarrega os dados da conta (ou do aparelho). */
+  async function reloadData() {
+    state.favorites = new Set(await api.loadFavorites());
+    state.attempts = await api.loadAttempts();
+    emit('favorites', {});
+    emit('progress');
+  }
+
+  function open() {
+    resetDelete();
+    setStatus(status, '');
+    form.reset();
+    setMode('login');
+    refresh();
+    openDialog(dialog);
+    (api.account ? $('#auth-logout') : emailInput).focus();
+  }
+
+  $('#acct-open').addEventListener('click', open);
+  $('#acct-open-progress').addEventListener('click', open);
+  tabLogin.addEventListener('click', () => setMode('login'));
+  tabRegister.addEventListener('click', () => setMode('register'));
+
+  $('#auth-show').addEventListener('change', (event) => {
+    passwordInput.type = event.target.checked ? 'text' : 'password';
+  });
+
+  function validate() {
+    const email = emailInput.value.trim();
+    if (mode === 'register' && nameInput.value.trim().length < 2) return ['Digite seu nome.', nameInput];
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return ['Digite um e-mail válido.', emailInput];
+    if (!passwordInput.value) return ['Digite a senha.', passwordInput];
+    if (mode === 'register' && passwordInput.value.length < 8) return ['A senha precisa ter pelo menos 8 caracteres.', passwordInput];
+    return null;
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (busy) return;
+    const problem = validate();
+    if (problem) {
+      setStatus(status, problem[0], 'error');
+      problem[1].focus();
+      return;
+    }
+    if (!api.online) {
+      $('#auth-offline').hidden = false;
+      setStatus(status, 'Sem conexão com o servidor. Tente de novo quando estiver conectado.', 'error');
+      return;
+    }
+
+    busy = true;
+    submit.disabled = true;
+    setStatus(status, mode === 'register' ? 'Criando sua conta…' : 'Entrando…');
+    try {
+      const credentials = { email: emailInput.value.trim(), password: passwordInput.value };
+      const user =
+        mode === 'register' ? await api.register({ ...credentials, name: nameInput.value.trim() }) : await api.login(credentials);
+      form.reset();
+      await reloadData();
+      refresh();
+      closeDialog(dialog);
+      announce(mode === 'register' ? `Conta criada. Você entrou como ${user.name}.` : `Você entrou como ${user.name}.`);
+    } catch (error) {
+      const message = error.serverMessage || (error.status ? 'Não foi possível concluir. Tente de novo.' : 'Não foi possível falar com o servidor. Tente de novo.');
+      setStatus(status, message, 'error');
+    } finally {
+      busy = false;
+      submit.disabled = false;
+    }
+  });
+
+  $('#auth-logout').addEventListener('click', async () => {
+    await api.logout();
+    await reloadData();
+    refresh();
+    closeDialog(dialog);
+    announce('Você saiu da conta. Os dados dela ficam salvos no servidor.');
+  });
+
+  // Exclusão em dois toques, para não apagar por engano.
+  deleteBtn.addEventListener('click', async () => {
+    if (!confirmingDelete) {
+      confirmingDelete = true;
+      deleteBtn.textContent = 'Confirmar exclusão da conta';
+      setStatus(userStatus, 'Isso apaga sua conta, favoritos e pontuações salvos no servidor. Não dá para desfazer. Toque de novo para confirmar.', 'error');
+      return;
+    }
+    deleteBtn.disabled = true;
+    try {
+      await api.deleteAccount();
+      await reloadData();
+      resetDelete();
+      refresh();
+      closeDialog(dialog);
+      announce('Conta excluída.');
+    } catch (error) {
+      confirmingDelete = false;
+      deleteBtn.textContent = 'Excluir minha conta';
+      setStatus(userStatus, error.serverMessage || 'Não foi possível excluir agora. Tente de novo.', 'error');
+    } finally {
+      deleteBtn.disabled = false;
+    }
+  });
+
+  dialog.addEventListener('close', resetDelete);
+
+  // Se o servidor recusar o login guardado (expirou, conta apagada), volta ao modo sem conta.
+  api.onUnauthorized = async () => {
+    await reloadData();
+    refresh();
+    announce('Sua sessão terminou. Entre de novo se quiser continuar com a conta.', { assertive: true });
+  };
+
+  setMode('login');
+  refresh();
+}
+
+// ---- app.js ----
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+async function updateNetStatus() {
+  const chip = $('#net-status');
+  if (state.source !== 'server') {
+    chip.textContent = 'Modo offline (dados do aparelho)';
+    chip.classList.add('is-warn');
+    return;
+  }
+  let provider = null;
+  try {
+    provider = (await api.request('/api/health')).provider;
+  } catch {
+    /* mostra só "Conectado" */
+  }
+  if (provider === 'memory') {
+    chip.textContent = 'Servidor de teste (sem banco)';
+    chip.classList.add('is-warn');
+  } else {
+    chip.textContent = provider ? `Conectado (banco: ${provider})` : 'Conectado ao servidor';
+    chip.classList.remove('is-warn');
+    chip.classList.add('is-ok');
+  }
+}
+
+async function boot() {
+  initA11y();
+
+  const catalog = await api.loadCatalog();
+  Object.assign(state, {
+    categories: catalog.categories,
+    signs: catalog.signs,
+    lessons: catalog.lessons,
+    phrases: catalog.phrases,
+    source: catalog.source
+  });
+  await api.restoreSession();
+  state.favorites = new Set(await api.loadFavorites());
+  state.attempts = await api.loadAttempts();
+  updateNetStatus();
+
+  initDictionary();
+  initAlphabet();
+  initLearn();
+  initCommunicate();
+  initCaptions();
+  initSoundAlert();
+  initProgress();
+  initAssistant();
+  initAuth();
+  initRouter();
+
+  if ('serviceWorker' in navigator && window.APP_CONFIG?.PWA !== false && location.protocol.startsWith('http')) {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  }
+}
+
+boot();
+
+})();
+</script>
+</body>
+</html>

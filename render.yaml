@@ -1,0 +1,34 @@
+# Blueprint do Render: um único serviço web serve a API (/api) e o frontend.
+# Como usar: Render > New > Blueprint > aponte para o repositório.
+services:
+  - type: web
+    name: sinaliza
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm install --omit=dev
+    startCommand: cd backend && npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: NODE_ENV
+        value: production
+      # memory | mysql | supabase
+      - key: DB_PROVIDER
+        value: supabase
+      # Preencha no painel do Render (sync: false = valor secreto, não vai para o Git)
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: ASSISTANT_MODEL
+        value: claude-sonnet-5-5
+      - key: DATABASE_URL
+        sync: false
+      - key: MYSQL_SSL
+        value: "true"
+      # Só necessário se o frontend for hospedado em outro domínio
+      - key: ALLOWED_ORIGINS
+        sync: false

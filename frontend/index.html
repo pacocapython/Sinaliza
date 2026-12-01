@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b5fa5">
+  <meta name="description" content="Aplicativo de acessibilidade para pessoas surdas e com deficiência auditiva: dicionário de sinais, soletração, lições de Libras, legendas ao vivo, cartões de comunicação e alerta visual de sons.">
+  <title>Sinaliza</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="config.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Pular para o conteúdo principal</a>
+
+  <!-- Regiões ao vivo para leitores de tela -->
+  <div id="live-polite" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+  <div id="live-assertive" class="sr-only" role="alert" aria-live="assertive" aria-atomic="true"></div>
+
+  <!-- Alerta visual de som -->
+  <div id="flash" class="flash" aria-hidden="true"></div>
+  <div id="alert-toast" class="toast" role="alert" hidden></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#inicio" aria-label="Sinaliza, ir para o início">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span class="brand-name">Sinaliza</span>
+      </a>
+      <nav class="main-nav" aria-label="Principal">
+        <ul>
+          <li><a href="#inicio">Início</a></li>
+          <li><a href="#dicionario">Dicionário</a></li>
+          <li><a href="#alfabeto">Alfabeto</a></li>
+          <li><a href="#aprender">Aprender</a></li>
+          <li><a href="#comunicar">Comunicar</a></li>
+          <li><a href="#legendas">Legendas ao vivo</a></li>
+          <li><a href="#alerta">Alerta de som</a></li>
+          <li><a href="#progresso">Meu progresso</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <span id="alert-chip" class="chip chip-alert" hidden>Alerta de som ativo</span>
+        <span id="net-status" class="chip" role="status">Carregando…</span>
+        <button id="acct-open" class="btn" type="button" aria-haspopup="dialog">Entrar ou criar conta</button>
+        <button id="a11y-open" class="btn" type="button" aria-haspopup="dialog">Acessibilidade</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="wrap" tabindex="-1">
+
+    <!-- INÍCIO -->
+    <section data-view="inicio" aria-labelledby="h-inicio">
+      <div class="hero">
+        <h1 id="h-inicio" tabindex="-1">Libras ao seu alcance</h1>
+        <p class="lead">Converse, aprenda sinais e perceba os sons do ambiente, com texto grande, contraste forte e navegação por teclado.</p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="#dicionario">Explorar sinais</a>
+          <a class="btn" href="#comunicar">Abrir cartões de comunicação</a>
+        </div>
+      </div>
+
+      <h2 class="sr-only">Recursos do aplicativo</h2>
+      <ul class="bento">
+        <li class="bento-item b3" data-c="1"><a class="feature" href="#dicionario" data-glyph="Aa"><strong>Dicionário de sinais</strong><span>Busque palavras, leia a descrição de cada sinal e salve favoritos.</span></a></li>
+        <li class="bento-item b3" data-c="5"><a class="feature" href="#alfabeto" data-glyph="A–Z"><strong>Alfabeto e soletração</strong><span>Digite uma palavra e veja a soletração letra por letra.</span></a></li>
+        <li class="bento-item b2" data-c="3"><a class="feature" href="#aprender" data-glyph="5/5"><strong>Lições e quiz</strong><span>Pratique grupos de sinais e acompanhe sua pontuação.</span></a></li>
+        <li class="bento-item b2" data-c="4"><a class="feature" href="#comunicar" data-glyph="“ ”"><strong>Cartões de comunicação</strong><span>Mostre frases em tela cheia para quem não sabe Libras.</span></a></li>
+        <li class="bento-item b2" data-c="1"><a class="feature" href="#legendas" data-glyph="CC"><strong>Legendas ao vivo</strong><span>Transforme a fala de quem está perto em texto grande.</span></a></li>
+        <li class="bento-item b6" data-c="2"><a class="feature" href="#alerta" data-glyph="((•))"><strong>Alerta de som</strong><span>Receba aviso visual e vibração quando houver um som alto.</span></a></li>
+      </ul>
+
+      <section class="emergency" aria-labelledby="h-emerg">
+        <h2 id="h-emerg">Emergência no Brasil</h2>
+        <ul class="emergency-list">
+          <li><a href="tel:192"><strong>192</strong> SAMU</a></li>
+          <li><a href="tel:193"><strong>193</strong> Bombeiros</a></li>
+          <li><a href="tel:190"><strong>190</strong> Polícia</a></li>
+        </ul>
+        <p class="muted">Peça a alguém por perto para ligar. Em <a href="#comunicar">Comunicar</a> há cartões prontos para pedir ajuda.</p>
+      </section>
+    </section>
+
+    <!-- DICIONÁRIO -->
+    <section data-view="dicionario" aria-labelledby="h-dic" hidden>
+      <h1 id="h-dic" tabindex="-1">Dicionário de sinais</h1>
+      <div class="field">
+        <label for="dict-search">Buscar sinal</label>
+        <input id="dict-search" type="search" autocomplete="off" placeholder="Ex.: obrigado, água, médico">
+      </div>
+      <div id="dict-chips" class="chips" role="group" aria-label="Filtrar por categoria"></div>
+      <p id="dict-status" class="muted" role="status"></p>
+      <ul id="dict-grid" class="grid sign-grid"></ul>
+      <p id="dict-empty" class="empty" hidden>Nenhum sinal encontrado. Tente outra palavra ou escolha outra categoria.</p>
+    </section>
+
+    <!-- ALFABETO -->
+    <section data-view="alfabeto" aria-labelledby="h-alfa" hidden>
+      <h1 id="h-alfa" tabindex="-1">Alfabeto e soletração</h1>
+      <p class="lead">A soletração manual (datilologia) é usada para nomes de pessoas e lugares e para palavras sem sinal próprio.</p>
+
+      <aside class="notice notice-warn">
+        <p><strong>Sobre os emojis de mão.</strong> Eles só lembram a forma da mão em algumas letras e não substituem o sinal oficial. Confira cada letra em vídeo ou com um instrutor de Libras.</p>
+      </aside>
+
+      <form id="spell-form" class="spell-form">
+        <div class="field">
+          <label for="spell-input">Digite uma palavra ou nome</label>
+          <input id="spell-input" type="text" maxlength="40" autocomplete="off" placeholder="Ex.: Maria">
+          <p class="hint" id="spell-hint">Acentos e símbolos são ignorados. Use até 40 caracteres.</p>
+        </div>
+      </form>
+
+      <div class="spell-panel">
+        <div id="spell-stage" class="spell-stage" aria-hidden="true">?</div>
+        <p id="spell-count" class="spell-count" role="status">Digite uma palavra para começar.</p>
+        <div class="btn-row">
+          <button id="spell-prev" class="btn" type="button" disabled>Letra anterior</button>
+          <button id="spell-next" class="btn" type="button" disabled>Próxima letra</button>
+          <button id="spell-play" class="btn btn-primary" type="button" disabled aria-pressed="false">Reproduzir soletração</button>
+        </div>
+        <div class="field inline">
+          <label for="spell-speed">Velocidade</label>
+          <select id="spell-speed">
+            <option value="2000">Lenta</option>
+            <option value="1200" selected>Normal</option>
+            <option value="700">Rápida</option>
+          </select>
+        </div>
+        <ol id="spell-tiles" class="tiles" aria-label="Letras da palavra"></ol>
+      </div>
+
+      <h2>Todas as letras</h2>
+      <ul id="alpha-grid" class="tiles tiles-all"></ul>
+    </section>
+
+    <!-- APRENDER -->
+    <section data-view="aprender" aria-labelledby="h-apr" hidden>
+      <h1 id="h-apr" tabindex="-1">Aprender Libras</h1>
+      <div id="lessons-panel">
+        <p class="lead">Escolha uma lição. Em cada pergunta você lê a descrição de um sinal e escolhe a palavra correspondente.</p>
+        <ul id="lesson-list" class="grid lesson-grid"></ul>
+      </div>
+      <div id="quiz" hidden></div>
+    </section>
+
+    <!-- COMUNICAR -->
+    <section data-view="comunicar" aria-labelledby="h-com" hidden>
+      <h1 id="h-com" tabindex="-1">Cartões de comunicação</h1>
+      <p class="lead">Toque em um cartão para mostrar a frase em tela cheia para quem está com você. Também é possível ouvir a frase em voz alta.</p>
+
+      <form id="custom-form" class="custom-form">
+        <div class="field">
+          <label for="custom-text">Escreva sua própria mensagem</label>
+          <textarea id="custom-text" rows="2" maxlength="280" placeholder="Digite aqui e mostre para a outra pessoa"></textarea>
+        </div>
+        <button class="btn btn-primary" type="submit">Mostrar em tela cheia</button>
+      </form>
+
+      <div id="phrase-groups"></div>
+    </section>
+
+    <!-- LEGENDAS -->
+    <section data-view="legendas" aria-labelledby="h-leg" hidden>
+      <h1 id="h-leg" tabindex="-1">Legendas ao vivo</h1>
+      <p class="lead">O microfone capta a fala por perto e mostra o texto em letras grandes.</p>
+
+      <p id="cap-unsupported" class="notice notice-warn" hidden>Este navegador não tem reconhecimento de voz. Experimente o Google Chrome ou o Microsoft Edge, com conexão à internet.</p>
+
+      <div class="controls">
+        <button id="cap-start" class="btn btn-primary" type="button" aria-pressed="false">Iniciar legendas</button>
+        <div class="field inline">
+          <label for="cap-lang">Idioma da fala</label>
+          <select id="cap-lang">
+            <option value="pt-BR" selected>Português (Brasil)</option>
+            <option value="en-US">Inglês (EUA)</option>
+            <option value="es-ES">Espanhol</option>
+          </select>
+        </div>
+        <div class="field inline">
+          <label for="cap-size">Tamanho das letras</label>
+          <input id="cap-size" type="range" min="1.25" max="4" step="0.25" value="2">
+        </div>
+      </div>
+
+      <p id="cap-status" class="muted" role="status">Pronto para iniciar.</p>
+      <div id="cap-log" class="captions-box" role="log" aria-live="polite" aria-label="Texto reconhecido" tabindex="0"></div>
+      <p id="cap-interim" class="captions-interim" aria-hidden="true"></p>
+
+      <div class="btn-row">
+        <button id="cap-copy" class="btn" type="button">Copiar texto</button>
+        <button id="cap-save" class="btn" type="button">Salvar em arquivo .txt</button>
+        <button id="cap-clear" class="btn" type="button">Limpar</button>
+      </div>
+      <p class="hint">O reconhecimento de voz é feito pelo navegador. Em alguns navegadores o áudio é enviado a um serviço online. A precisão varia com ruído, sotaque e distância.</p>
+    </section>
+
+    <!-- ALERTA DE SOM -->
+    <section data-view="alerta" aria-labelledby="h-snd" hidden>
+      <h1 id="h-snd" tabindex="-1">Alerta de som</h1>
+      <p class="lead">Quando o volume do ambiente passa do limite escolhido, o aplicativo mostra um aviso grande, pisca a tela e vibra o aparelho.</p>
+
+      <div class="controls">
+        <button id="snd-start" class="btn btn-primary" type="button" aria-pressed="false">Ativar alerta</button>
+        <button id="snd-test" class="btn" type="button">Testar o aviso</button>
+      </div>
+
+      <div class="field">
+        <label for="snd-threshold">Limite de volume: <output id="snd-threshold-out" for="snd-threshold">70%</output></label>
+        <input id="snd-threshold" type="range" min="20" max="95" step="5" value="70">
+        <p class="hint">Valores menores avisam com sons mais baixos.</p>
+      </div>
+
+      <div class="meter-block">
+        <span id="snd-meter-label" class="meter-label">Volume do ambiente</span>
+        <div id="snd-meter" class="meter" role="meter" aria-labelledby="snd-meter-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+          <div id="snd-fill" class="meter-fill"></div>
+          <div id="snd-mark" class="meter-mark"></div>
+        </div>
+      </div>
+
+      <p id="snd-status" class="muted" role="status">O alerta está desligado.</p>
+
+      <h2>Avisos recentes</h2>
+      <ol id="snd-history" class="history"><li class="muted">Nenhum aviso ainda.</li></ol>
+
+      <aside class="notice notice-warn">
+        <p><strong>Limites importantes.</strong> O alerta mede apenas o volume, não identifica o tipo de som (campainha, alarme, choro). Mantenha esta página aberta e a tela ligada, e não use como único meio de segurança contra incêndio ou alarmes.</p>
+      </aside>
+    </section>
+
+    <!-- PROGRESSO -->
+    <section data-view="progresso" aria-labelledby="h-prog" hidden>
+      <h1 id="h-prog" tabindex="-1">Meu progresso</h1>
+
+      <div id="acct-prompt" class="acct-prompt">
+        <p id="acct-prompt-text">Você está usando o app sem conta. Seus favoritos e pontuações ficam neste aparelho.</p>
+        <button id="acct-open-progress" class="btn btn-primary" type="button" aria-haspopup="dialog">Criar conta ou entrar</button>
+      </div>
+
+      <dl id="stats" class="stats"></dl>
+
+      <h2>Sinais favoritos</h2>
+      <ul id="fav-list" class="grid sign-grid"></ul>
+      <p id="fav-empty" class="empty" hidden>Você ainda não favoritou nenhum sinal. No dicionário, use o botão de estrela.</p>
+
+      <h2>Lições</h2>
+      <div class="table-scroll">
+        <table class="table">
+          <caption class="sr-only">Melhor pontuação por lição</caption>
+          <thead><tr><th scope="col">Lição</th><th scope="col">Melhor pontuação</th><th scope="col">Tentativas</th></tr></thead>
+          <tbody id="attempt-rows"></tbody>
+        </table>
+      </div>
+
+      <h2>Enviar sugestão</h2>
+      <form id="feedback-form" class="feedback-form" novalidate>
+        <div class="field">
+          <label for="fb-message">Mensagem</label>
+          <textarea id="fb-message" rows="4" maxlength="1000" required aria-describedby="fb-hint"></textarea>
+          <p class="hint" id="fb-hint">Conte o que funcionou, o que faltou ou qual sinal deve ser corrigido.</p>
+        </div>
+        <div class="field">
+          <label for="fb-contact">Contato (opcional)</label>
+          <input id="fb-contact" type="text" maxlength="200" autocomplete="email" placeholder="E-mail ou WhatsApp, se quiser resposta">
+        </div>
+        <button class="btn btn-primary" type="submit">Enviar</button>
+        <p id="fb-status" class="form-status" role="status"></p>
+      </form>
+
+      <h2>Dados neste aparelho</h2>
+      <p class="muted">Favoritos e pontuações ficam salvos neste aparelho e, quando há conexão, no servidor, ligados a um código anônimo.</p>
+      <button id="reset-data" class="btn btn-danger" type="button">Apagar meus dados</button>
+      <p id="reset-status" class="form-status" role="status"></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Sinaliza · protótipo de acessibilidade. Libras é a Língua Brasileira de Sinais, reconhecida pela Lei nº 10.436/2002.</p>
+    </div>
+  </footer>
+
+  <!-- Diálogo: detalhes do sinal -->
+  <dialog id="sign-dialog" class="dialog" aria-labelledby="sign-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="sign-title"></h2>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+      <div id="sign-body"></div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: mensagem em tela cheia -->
+  <dialog id="show-dialog" class="dialog dialog-full" aria-labelledby="show-label">
+    <div class="dialog-inner show-inner">
+      <p id="show-label" class="show-label">Mensagem para você</p>
+      <p id="show-text" class="show-text"></p>
+      <div class="btn-row">
+        <button id="show-speak" class="btn btn-primary" type="button">Falar em voz alta</button>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: opções de acessibilidade -->
+  <dialog id="a11y-dialog" class="dialog" aria-labelledby="a11y-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="a11y-title">Opções de acessibilidade</h2>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+
+      <div class="field">
+        <label for="opt-fontsize">Tamanho do texto: <output id="opt-fontsize-out" for="opt-fontsize">100%</output></label>
+        <input id="opt-fontsize" type="range" min="100" max="200" step="10" value="100">
+      </div>
+
+      <fieldset class="field">
+        <legend>Tema</legend>
+        <label class="choice"><input type="radio" name="opt-theme" value="auto" checked> Seguir o aparelho</label>
+        <label class="choice"><input type="radio" name="opt-theme" value="light"> Claro</label>
+        <label class="choice"><input type="radio" name="opt-theme" value="dark"> Escuro</label>
+      </fieldset>
+
+      <div class="switches">
+        <label class="choice"><input id="opt-contrast" type="checkbox"> Alto contraste</label>
+        <label class="choice"><input id="opt-motion" type="checkbox"> Reduzir animações</label>
+        <label class="choice"><input id="opt-spacing" type="checkbox"> Aumentar espaço entre letras e linhas</label>
+        <label class="choice"><input id="opt-flash" type="checkbox" checked> Piscar a tela nos alertas</label>
+        <label class="choice"><input id="opt-vibrate" type="checkbox" checked> Vibrar nos alertas</label>
+      </div>
+      <p class="hint">Com “Reduzir animações” ligado, o alerta de som usa só o aviso na tela e a vibração.</p>
+
+      <button id="opt-reset" class="btn" type="button">Restaurar padrões</button>
+    </div>
+  </dialog>
+
+  <!-- Diálogo: conta (opcional) -->
+  <dialog id="auth-dialog" class="dialog" aria-labelledby="auth-title">
+    <div class="dialog-inner">
+      <div class="dialog-head">
+        <h2 id="auth-title">Entrar ou criar conta</h2>
+        <button class="btn" type="button" data-close>Fechar</button>
+      </div>
+
+      <!-- Visitante: formulário -->
+      <div id="auth-guest">
+        <p class="hint">A conta é opcional. Com ela, seus favoritos e pontuações ficam salvos e acompanham você em outros aparelhos. O que você já favoritou neste aparelho vai junto.</p>
+        <p id="auth-offline" class="form-status is-error" hidden>Sem conexão com o servidor. Para criar conta ou entrar, é preciso estar conectado. Você pode continuar usando o app normalmente.</p>
+
+        <div class="auth-tabs" role="group" aria-label="Escolha uma opção">
+          <button id="auth-tab-login" class="btn" type="button" aria-pressed="true">Entrar</button>
+          <button id="auth-tab-register" class="btn" type="button" aria-pressed="false">Criar conta</button>
+        </div>
+
+        <form id="auth-form" novalidate>
+          <div class="field" id="auth-name-field" hidden>
+            <label for="auth-name">Nome</label>
+            <input id="auth-name" type="text" autocomplete="name" maxlength="100">
+          </div>
+          <div class="field">
+            <label for="auth-email">E-mail</label>
+            <input id="auth-email" type="email" autocomplete="email" inputmode="email" maxlength="254" autocapitalize="none" spellcheck="false">
+          </div>
+          <div class="field">
+            <label for="auth-password">Senha</label>
+            <input id="auth-password" type="password" autocomplete="current-password" maxlength="128" aria-describedby="auth-password-hint">
+            <span id="auth-password-hint" class="hint" hidden>Pelo menos 8 caracteres.</span>
+          </div>
+          <label class="choice"><input id="auth-show" type="checkbox"> Mostrar a senha</label>
+          <p id="auth-status" class="form-status" role="alert"></p>
+          <button id="auth-submit" class="btn btn-primary" type="submit">Entrar</button>
+        </form>
+      </div>
+
+      <!-- Logada: resumo -->
+      <div id="auth-user" hidden>
+        <p>Você entrou como <strong id="auth-user-name"></strong>.</p>
+        <p id="auth-user-email" class="hint"></p>
+        <p class="hint">Seus favoritos e pontuações estão salvos na sua conta.</p>
+        <p id="auth-user-status" class="form-status" role="alert"></p>
+        <div class="auth-actions">
+          <button id="auth-logout" class="btn" type="button">Sair</button>
+          <button id="auth-delete" class="btn btn-danger" type="button">Excluir minha conta</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

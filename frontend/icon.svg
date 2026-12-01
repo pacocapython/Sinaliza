@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Sinaliza">
+  <rect width="512" height="512" rx="112" fill="#0b5fa5"/>
+  <path d="M96 150a46 46 0 0 1 46-46h168a46 46 0 0 1 46 46v108a46 46 0 0 1-46 46H206l-62 56v-56h-2a46 46 0 0 1-46-46z" fill="#ffffff"/>
+  <path d="M286 244h84a46 46 0 0 1 46 46v76a46 46 0 0 1-46 46h-2v50l-58-50h-24a46 46 0 0 1-46-46v-76a46 46 0 0 1 46-46z" fill="#dcecf9" stroke="#0b5fa5" stroke-width="14"/>
+  <circle cx="162" cy="204" r="16" fill="#0b5fa5"/>
+  <circle cx="226" cy="204" r="16" fill="#0b5fa5"/>
+  <circle cx="290" cy="204" r="16" fill="#0b5fa5"/>
+</svg>
