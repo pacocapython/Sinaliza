@@ -4,7 +4,7 @@
   "description": "API do Sinaliza: Express + MySQL ou Supabase, pronta para deploy no Render.",
   "type": "module",
   "private": true,
-  "engines": { "node": ">=18.18" },
+  "engines": { "node": ">=22" },
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
